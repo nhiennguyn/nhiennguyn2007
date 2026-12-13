@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NHIÊN.DATA — Nguyễn Thị Nhiên | Data Analyst Intern Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', '"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            aurora: {
+              mint: '#10B981',
+              mintLight: '#34D399',
+              crimson: '#EF4444',
+              rose: '#FB7185',
+              cobalt: '#2563EB',
+              sky: '#38BDF8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React 18, ReactDOM, Framer Motion & Babel -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/framer-motion@10.16.16/dist/framer-motion.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0F172A;
+      overflow-x: hidden;
+      /* Luminous airy astronomy background — sky-blue, pastel nebula-rose, and light mint-aurora */
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.30) 0%, transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(251, 113, 133, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 22% 52%, rgba(52, 211, 153, 0.26) 0%, transparent 46%),
+        radial-gradient(circle at 82% 68%, rgba(37, 99, 235, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(244, 63, 94, 0.18) 0%, transparent 48%),
+        linear-gradient(155deg, #DFF4FF 0%, #E6FAF2 34%, #FFEAF0 68%, #E0EEFF 100%);
+      background-attachment: fixed;
+    }
+
+    /* Subtle frosted glass panels so sections never feel stark white */
+    .luminous-card {
+      background: linear-gradient(135deg, rgba(235, 248, 255, 0.78), rgba(236, 253, 245, 0.72), rgba(255, 241, 244, 0.74));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 14px 40px -12px rgba(37, 99, 235, 0.12), 0 4px 16px -4px rgba(16, 185, 129, 0.08);
+    }
+
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Floating formulas & twinkling stars */
+    @keyframes floatFormula {
+      0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+      33% { transform: translateY(-16px) translateX(10px) rotate(1.5deg); }
+      66% { transform: translateY(10px) translateX(-8px) rotate(-1.5deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.9; transform: scale(1.18); }
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-float-slow {
+      animation: floatFormula 13s ease-in-out infinite;
+    }
+    .animate-twinkle {
+      animation: twinkle 4s ease-in-out infinite;
+    }
+    .animate-orbit {
+      animation: orbitSpin 36s linear infinite;
+    }
+
+    /* Custom thin scrollbar for horizontal nav on tiny viewports */
+    .nav-scroll::-webkit-scrollbar {
+      height: 3px;
+    }
+    .nav-scroll::-webkit-scrollbar-thumb {
+      background: rgba(37, 99, 235, 0.35);
+      border-radius: 999px;
+    }
+
+    /* Print / PDF Export Styles */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: linear-gradient(155deg, #DFF4FF 0%, #E6FAF2 34%, #FFEAF0 68%, #E0EEFF 100%) !important;
+        background-attachment: scroll !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      header.sticky {
+        position: static !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-slate-900">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo } = React;
+    const MotionLib = window.Motion || {
+      motion: new Proxy({}, {
+        get: (_, tag) => ({ children, initial, animate, exit, transition, whileHover, whileTap, drag, dragConstraints, dragMomentum, style, ...rest }) =>
+          React.createElement(tag, { style, ...rest }, children)
+      }),
+      AnimatePresence: ({ children }) => <>{children}</>
+    };
+    const { motion, AnimatePresence } = MotionLib;
+
+    // =========================================================================
+    // CV DATA (Extracted directly from Nguyễn Thị Nhiên's attached CV)
+    // =========================================================================
+    const PROFILE_DATA = {
+      name: "Nguyễn Thị Nhiên",
+      roleEn: "DATA ANALYST INTERN",
+      roleVi: "THỰC TẬP SINH PHÂN TÍCH DỮ LIỆU",
+      email: "nhienngu2007@gmail.com",
+      location: "Hà Nội",
+      school: "Trường Đại học Ngoại thương (FTU)",
+      major: "Digital Marketing",
+      period: "2025 – Hiện tại",
+      summary:
+        "Là sinh viên chuyên ngành Digital Marketing tại Trường Đại học Ngoại thương, tôi có định hướng phát triển trong lĩnh vực phân tích dữ liệu và nghiên cứu thị trường. Tôi có khả năng sử dụng Microsoft Excel và SQL để truy vấn, xử lý, tổng hợp và phân tích dữ liệu, đồng thời có kinh nghiệm sử dụng Google Sheets và Google Forms phục vụ quản lý thông tin và thu thập dữ liệu khảo sát.",
+      shortTermGoal:
+        "Trở thành Thực tập sinh Phân tích dữ liệu, vận dụng kiến thức Excel, SQL và công cụ thu thập dữ liệu vào công việc thực tế; nâng cao kỹ năng làm sạch, xử lý, tổng hợp và phân tích dữ liệu trong nghiên cứu thị trường & hành vi khách hàng.",
+      longTermGoal:
+        "Phát triển chuyên môn sâu trong lĩnh vực Data Analytics, tiếp tục trau dồi công cụ phân tích chuyên sâu và vận dụng dữ liệu hỗ trợ quá trình đánh giá, ra quyết định kinh doanh.",
+      skills: {
+        excel: [
+          "Hàm tính toán & xử lý: SUM, AVERAGE, COUNT, IF, SUMIF, COUNTIF",
+          "Tra cứu & đối chiếu dữ liệu: VLOOKUP, XLOOKUP",
+          "Sắp xếp & lọc dữ liệu với Sort & Filter",
+          "Tổng hợp & phân tích đa chiều bằng Pivot Table",
+          "Trực quan hóa dữ liệu bằng biểu đồ (Charts)"
+        ],
+        sql: [
+          "Truy vấn, khai thác và xử lý dữ liệu quan hệ",
+          "Thành thạo SELECT, WHERE, ORDER BY, GROUP BY, HAVING",
+          "Kết hợp dữ liệu đa bảng bằng JOIN (INNER, LEFT, RIGHT)",
+          "Sử dụng Subquery, CTE và hàm tổng hợp trong truy vấn"
+        ],
+        tools: [
+          "Google Forms: Thiết kế biểu mẫu & thu thập dữ liệu khảo sát",
+          "Google Sheets: Nhập liệu, quản lý và tổng hợp dữ liệu",
+          "Microsoft Word & PowerPoint: Soạn thảo và trình bày báo cáo"
+        ]
+      }
+    };
+
+    // =========================================================================
+    // LUMINOUS ASTRONOMY BACKGROUND & FLOATING PHYSICS FORMULAS
+    // =========================================================================
+    const PHYSICS_FORMULAS = [
+      { text: "E = mc²", top: "8%", left: "6%", delay: "0s", color: "text-blue-600/20", size: "text-xl md:text-2xl" },
+      { text: "F = ma", top: "17%", left: "82%", delay: "1.8s", color: "text-emerald-600/20", size: "text-lg md:text-xl" },
+      { text: "F = G(m₁m₂)/r²", top: "30%", left: "10%", delay: "3.2s", color: "text-rose-500/20", size: "text-base md:text-lg" },
+      { text: "v = v₀ + at", top: "42%", left: "84%", delay: "1.1s", color: "text-sky-600/25", size: "text-lg md:text-xl" },
+      { text: "Δx · Δp ≥ ħ/2", top: "57%", left: "5%", delay: "2.4s", color: "text-blue-700/20", size: "text-base md:text-lg" },
+      { text: "P = F / A", top: "68%", left: "87%", delay: "4s", color: "text-emerald-700/20", size: "text-lg md:text-xl" },
+      { text: "λ = h / p", top: "80%", left: "12%", delay: "0.7s", color: "text-rose-600/20", size: "text-base md:text-lg" },
+      { text: "T² = (4π²/GM)a³", top: "90%", left: "78%", delay: "2.9s", color: "text-blue-600/20", size: "text-base md:text-lg" },
+    ];
+
+    const AstronomyBackdrop = () => (
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
+        {/* Orbital Arcs */}
+        <svg className="absolute -top-24 -right-24 w-[540px] h-[540px] opacity-35 animate-orbit" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="165" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="6 8" />
+          <circle cx="200" cy="200" r="120" stroke="#34D399" strokeWidth="1" strokeDasharray="4 10" />
+          <circle cx="200" cy="35" r="7" fill="#FB7185" opacity="0.7" />
+          <circle cx="320" cy="200" r="5" fill="#2563EB" opacity="0.6" />
+        </svg>
+
+        <svg className="absolute -bottom-32 -left-24 w-[520px] h-[520px] opacity-30" viewBox="0 0 400 400" fill="none">
+          <ellipse cx="200" cy="200" rx="180" ry="95" transform="rotate(-24 200 200)" stroke="#10B981" strokeWidth="1.3" strokeDasharray="7 7" />
+          <ellipse cx="200" cy="200" rx="140" ry="68" transform="rotate(18 200 200)" stroke="#EF4444" strokeWidth="1" strokeDasharray="5 9" />
+        </svg>
+
+        {/* Illustrated Ringed Planet (Top Right) */}
+        <svg className="hidden md:block absolute top-24 right-10 w-36 h-36 opacity-55" viewBox="0 0 160 160" fill="none">
+          <defs>
+            <linearGradient id="planetBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#93C5FD" />
+              <stop offset="100%" stopColor="#34D399" />
+            </linearGradient>
+          </defs>
+          <circle cx="80" cy="80" r="34" fill="url(#planetBlue)" opacity="0.7" />
+          <ellipse cx="80" cy="80" rx="64" ry="18" transform="rotate(-18 80 80)" stroke="#2563EB" strokeWidth="2.5" strokeOpacity="0.45" />
+          <ellipse cx="80" cy="80" rx="54" ry="13" transform="rotate(-18 80 80)" stroke="#FB7185" strokeWidth="1.5" strokeDasharray="4 4" strokeOpacity="0.6" />
+        </svg>
+
+        {/* Pastel Nebula Planet (Mid Left) */}
+        <svg className="hidden md:block absolute top-[54%] left-4 w-28 h-28 opacity-50" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="24" fill="#FDA4AF" fillOpacity="0.45" />
+          <circle cx="52" cy="52" r="7" fill="#FFE4E6" fillOpacity="0.7" />
+          <ellipse cx="60" cy="60" rx="46" ry="12" transform="rotate(22 60 60)" stroke="#10B981" strokeWidth="2" strokeOpacity="0.45" />
+        </svg>
+
+        {/* Twinkling Stars */}
+        {[
+          { top: "14%", left: "26%", color: "#2563EB", delay: "0s" },
+          { top: "24%", left: "70%", color: "#10B981", delay: "1.1s" },
+          { top: "38%", left: "48%", color: "#EF4444", delay: "2.2s" },
+          { top: "62%", left: "24%", color: "#38BDF8", delay: "0.6s" },
+          { top: "73%", left: "66%", color: "#FB7185", delay: "1.8s" },
+          { top: "86%", left: "38%", color: "#10B981", delay: "2.8s" },
+        ].map((star, idx) => (
+          <svg
+            key={idx}
+            className="absolute w-5 h-5 animate-twinkle"
+            style={{ top: star.top, left: star.left, animationDelay: star.delay }}
+            viewBox="0 0 24 24"
+            fill={star.color}
+          >
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" opacity="0.55" />
+          </svg>
+        ))}
+
+        {/* Floating Translucent Physics Formulas */}
+        {PHYSICS_FORMULAS.map((f, i) => (
+          <div
+            key={i}
+            className={`absolute font-mono font-semibold tracking-wide animate-float-slow ${f.color} ${f.size}`}
+            style={{ top: f.top, left: f.left, animationDelay: f.delay }}
+          >
+            {f.text}
+          </div>
+        ))}
+      </div>
+    );
+
+    // =========================================================================
+    // TOP STICKY NAVBAR (Always Visible Expanded + Brand + Dual Download)
+    // =========================================================================
+    const NAV_LINKS = [
+      { label: "About Map", href: "#about-map" },
+      { label: "Check-in Numbers", href: "#checkin-numbers" },
+      { label: "Projects", href: "#projects" },
+      { label: "Data & Skills", href: "#data-skills" },
+      { label: "Passport", href: "#passport" },
+      { label: "Bookshelf", href: "#bookshelf" },
+      { label: "Flashcards", href: "#flashcards" },
+      { label: "Contact", href: "#contact" },
+    ];
+
+    const Navbar = ({ onOpenCvModal }) => {
+      const [dropdownOpen, setDropdownOpen] = useState(false);
+      const dropRef = useRef(null);
+
+      useEffect(() => {
+        const handleClickOutside = (e) => {
+          if (dropRef.current && !dropRef.current.contains(e.target)) {
+            setDropdownOpen(false);
+          }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+      }, []);
+
+      const handlePrintPortfolio = () => {
+        setDropdownOpen(false);
+        setTimeout(() => {
+          window.print();
+        }, 120);
+      };
+
+      const handleDownloadCv = () => {
+        setDropdownOpen(false);
+        onOpenCvModal();
+      };
+
+      return (
+        <header className="sticky top-0 z-50 w-full border-b border-sky-200/70 bg-gradient-to-r from-sky-100/85 via-emerald-50/85 to-rose-100/85 backdrop-blur-md shadow-sm">
+          <div className="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+            {/* Top-Left Brand Logo: NHIÊN larger & bolder than .DATA */}
+            <a href="#top" className="flex items-baseline gap-0.5 group shrink-0">
+              <span className="font-display text-2xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-600 via-blue-600 to-rose-600 bg-clip-text text-transparent">
+                NHIÊN
+              </span>
+              <span className="font-mono text-sm font-semibold text-blue-600 group-hover:text-emerald-600 transition-colors">
+                .DATA
+              </span>
+            </a>
+
+            {/* Always-Visible Expanded Nav Links (Never collapsed into hamburger) */}
+            <nav
+              aria-label="Primary Navigation"
+              className="flex items-center gap-1.5 xl:gap-2 overflow-x-auto nav-scroll py-1 max-w-full order-3 lg:order-2"
+            >
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="whitespace-nowrap px-2.5 py-1.5 rounded-full text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-blue-700 hover:bg-sky-200/50 transition-all"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            {/* Right Dual Download Dropdown Button */}
+            <div className="relative order-2 lg:order-3 shrink-0 no-print" ref={dropRef}>
+              <button
+                onClick={() => setDropdownOpen((o) => !o)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-display text-xs md:text-sm font-bold text-white bg-gradient-to-r from-blue-600 via-emerald-500 to-rose-500 shadow-md hover:shadow-lg hover:scale-[1.03] active:scale-95 transition-all"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                </svg>
+                <span>Download</span>
+                <svg className={`w-3.5 h-3.5 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <AnimatePresence>
+                {dropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 mt-2 w-64 rounded-2xl luminous-card p-2 shadow-xl z-50 border border-sky-300/60"
+                  >
+                    <button
+                      onClick={handlePrintPortfolio}
+                      className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-sky-100/80 text-left transition-colors"
+                    >
+                      <span className="mt-0.5 w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-mono text-xs font-bold shrink-0">
+                        PDF
+                      </span>
+                      <div>
+                        <div className="text-sm font-bold text-slate-900">Download Portfolio (PDF)</div>
+                        <div className="text-[11px] text-slate-600">Full color layout · Excludes Flashcards</div>
+                      </div>
+                    </button>
+
+                    <button
+                      onClick={handleDownloadCv}
+                      className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-rose-100/70 text-left transition-colors mt-1"
+                    >
+                      <span className="mt-0.5 w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-mono text-xs font-bold shrink-0">
+                        CV
+                      </span>
+                      <div>
+                        <div className="text-sm font-bold text-slate-900">Download CV</div>
+                        <div className="text-[11px] text-slate-600">Nguyễn Thị Nhiên · Data Analyst Intern</div>
+                      </div>
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </header>
+      );
+    };
+
+    // =========================================================================
+    // CV MODAL (Clean Printable/Downloadable CV View + Swap Placeholder Ready)
+    // =========================================================================
+    const CvModal = ({ open, onClose }) => {
+      if (!open) return null;
+
+      const downloadHtmlCv = () => {
+        const cvHtml = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>CV - Nguyễn Thị Nhiên</title>
+<style>body{font-family:Inter,Arial,sans-serif;max-width:780px;margin:36px auto;color:#111827;line-height:1.55;padding:0 20px}
+h1{margin:0;font-size:28px;color:#0F172A}h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:#2563EB;border-bottom:2px solid #E2E8F0;padding-bottom:4px;margin-top:22px}
+.sub{color:#059669;font-weight:700;margin:4px 0 8px}ul{margin:6px 0 12px 18px}</style></head><body>
+<h1>NGUYỄN THỊ NHIÊN</h1><div class="sub">DATA ANALYST INTERN | THỰC TẬP SINH PHÂN TÍCH DỮ LIỆU</div>
+<div>Email: ${PROFILE_DATA.email} | Địa chỉ: ${PROFILE_DATA.location}</div>
+<h2>Giới thiệu bản thân</h2><p>${PROFILE_DATA.summary}</p>
+<h2>Học vấn</h2><p><strong>${PROFILE_DATA.school}</strong> — Chuyên ngành: ${PROFILE_DATA.major} (${PROFILE_DATA.period})</p>
+<h2>Kỹ năng chuyên môn</h2>
+<p><strong>Microsoft Excel:</strong></p><ul>${PROFILE_DATA.skills.excel.map(s=>`<li>${s}</li>`).join('')}</ul>
+<p><strong>SQL:</strong></p><ul>${PROFILE_DATA.skills.sql.map(s=>`<li>${s}</li>`).join('')}</ul>
+<p><strong>Công cụ thu thập & quản lý dữ liệu:</strong></p><ul>${PROFILE_DATA.skills.tools.map(s=>`<li>${s}</li>`).join('')}</ul>
+<h2>Ngoại ngữ</h2><ul><li>Tiếng Anh: Đọc hiểu & giao tiếp cơ bản</li><li>Tiếng Đức: Trình độ sơ cấp</li></ul>
+<h2>Mục tiêu nghề nghiệp</h2><p><strong>Ngắn hạn:</strong> ${PROFILE_DATA.shortTermGoal}</p><p><strong>Dài hạn:</strong> ${PROFILE_DATA.longTermGoal}</p>
+</body></html>`;
+        const blob = new Blob([cvHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "CV_Nguyen_Thi_Nhien_Data_Analyst_Intern.html";
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      return (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm no-print" onClick={onClose}>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.94 }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl luminous-card p-6 md:p-8 shadow-2xl border border-blue-300/60"
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-sky-200 pb-4">
+              <div>
+                <span className="inline-block font-mono text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full mb-2">
+                  CURRICULUM VITAE · VERIFIED
+                </span>
+                <h3 className="font-display text-2xl font-extrabold text-slate-900">NGUYỄN THỊ NHIÊN</h3>
+                <p className="font-mono text-xs font-bold text-blue-600 mt-0.5">DATA ANALYST INTERN | THỰC TẬP SINH PHÂN TÍCH DỮ LIỆU</p>
+                <p className="text-xs text-slate-600 mt-1">{PROFILE_DATA.email} · {PROFILE_DATA.location}</p>
+              </div>
+              <button onClick={onClose} className="w-9 h-9 rounded-full bg-rose-100 text-rose-700 font-bold hover:bg-rose-200 transition-colors">✕</button>
+            </div>
+
+            <div className="space-y-4 mt-4 text-sm text-slate-700">
+              <div>
+                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">Học vấn</h4>
+                <p className="font-semibold text-slate-900">{PROFILE_DATA.school}</p>
+                <p className="text-xs text-slate-600">Chuyên ngành: {PROFILE_DATA.major} · {PROFILE_DATA.period}</p>
+              </div>
+              <div>
+                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">Kỹ năng chuyên môn</h4>
+                <ul className="list-disc pl-5 space-y-1 text-xs">
+                  <li><strong>Excel:</strong> SUM, AVERAGE, COUNT, IF, SUMIF, COUNTIF, VLOOKUP, XLOOKUP, Sort & Filter, Pivot Table, Charts.</li>
+                  <li><strong>SQL:</strong> SELECT, WHERE, ORDER BY, GROUP BY, HAVING, JOIN, Subquery, CTE.</li>
+                  <li><strong>Tools:</strong> Google Forms, Google Sheets, Microsoft Word & PowerPoint.</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-rose-700 mb-1">Mục tiêu nghề nghiệp</h4>
+                <p className="text-xs leading-relaxed">{PROFILE_DATA.shortTermGoal}</p>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-sky-200 flex flex-wrap gap-3 justify-end">
+              <button
+                onClick={downloadHtmlCv}
+                className="px-5 py-2.5 rounded-full font-display text-sm font-bold text-white bg-gradient-to-r from-emerald-500 to-blue-600 shadow hover:scale-[1.02] transition-transform"
+              >
+                Download CV File ↓
+              </button>
+              <button
+                onClick={() => window.print()}
+                className="px-5 py-2.5 rounded-full font-display text-sm font-bold text-blue-700 bg-sky-100 hover:bg-sky-200 transition-colors"
+              >
+                Print Portfolio PDF
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // HERO SECTION (Exact Copy + Wiggling Profile Frame + Draggable Stickers)
+    // =========================================================================
+    const INITIAL_STICKERS = [
+      { id: "s1", type: "greeting", text: "Xin chào 🇻🇳", bg: "bg-emerald-100/95 border-emerald-400 text-emerald-800", top: "4%", left: "2%", rotate: -7 },
+      { id: "s2", type: "greeting", text: "Hello ✈️", bg: "bg-sky-100/95 border-sky-400 text-blue-800", top: "10%", right: "4%", rotate: 6 },
+      { id: "s3", type: "greeting", text: "Bonjour ✨", bg: "bg-rose-100/95 border-rose-400 text-rose-700", bottom: "16%", left: "3%", rotate: 5 },
+      { id: "s4", type: "greeting", text: "你好 · 안녕하세요", bg: "bg-emerald-50/95 border-teal-400 text-teal-800", bottom: "8%", right: "2%", rotate: -5 },
+      { id: "s5", type: "greeting", text: "Hola! 🚀", bg: "bg-blue-100/95 border-blue-400 text-blue-800", top: "48%", right: "1%", rotate: 8 },
+      { id: "s6", type: "plane", text: "Paper Jet", bg: "", top: "3%", left: "44%", rotate: -10 },
+      { id: "s7", type: "planet", text: "Mini Planet", bg: "", bottom: "26%", right: "5%", rotate: 4 },
+    ];
+
+    const HeroSection = () => {
+      const [photoSrc, setPhotoSrc] = useState(() => {
+        try {
+          return localStorage.getItem("nhien_profile_photo") || "";
+        } catch {
+          return "";
+        }
+      });
+      const [wiggleKey, setWiggleKey] = useState(0);
+      const [stickerResetKey, setStickerResetKey] = useState(0);
+      const heroContainerRef = useRef(null);
+      const fileInputRef = useRef(null);
+
+      // Compress uploaded photo with Canvas and persist to localStorage
+      const handlePhotoUpload = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxDim = 520;
+            let { width, height } = img;
+            if (width > height && width > maxDim) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else if (height > maxDim) {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const compressed = canvas.toDataURL("image/jpeg", 0.84);
+            setPhotoSrc(compressed);
+            setWiggleKey((k) => k + 1);
+            try {
+              localStorage.setItem("nhien_profile_photo", compressed);
+            } catch {}
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const triggerWiggle = () => setWiggleKey((k) => k + 1);
+
+      return (
+        <section id="top" ref={heroContainerRef} className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16 md:pt-14 md:pb-24 overflow-hidden">
+          {/* Dashed Flight Orbital Trails behind Hero */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 1200 540" fill="none">
+            <path d="M40 430 C 260 280, 420 490, 690 300 S 1020 120, 1170 210" stroke="#2563EB" strokeWidth="1.8" strokeDasharray="7 7" />
+            <path d="M120 90 C 380 20, 590 190, 880 70" stroke="#10B981" strokeWidth="1.6" strokeDasharray="5 8" />
+          </svg>
+
+          {/* Draggable Antigravity Stickers */}
+          <div className="hidden sm:block">
+            {INITIAL_STICKERS.map((sticker) => (
+              <motion.div
+                key={`${sticker.id}-${stickerResetKey}`}
+                drag
+                dragConstraints={heroContainerRef}
+                dragElastic={0.25}
+                whileHover={{ scale: 1.12, rotate: 0, cursor: "grab" }}
+                whileTap={{ scale: 0.95, cursor: "grabbing" }}
+                initial={{ rotate: sticker.rotate, opacity: 0, scale: 0.8 }}
+                animate={{ rotate: sticker.rotate, opacity: 1, scale: 1 }}
+                transition={{ type: "spring", stiffness: 260, damping: 16 }}
+                style={{
+                  position: "absolute",
+                  top: sticker.top,
+                  left: sticker.left,
+                  right: sticker.right,
+                  bottom: sticker.bottom,
+                  zIndex: 30,
+                }}
+                className="select-none no-print"
+              >
+                {sticker.type === "greeting" && (
+                  <div className={`px-3 py-1.5 rounded-full border-2 shadow-md font-display text-xs font-bold backdrop-blur-sm ${sticker.bg}`}>
+                    {sticker.text}
+                  </div>
+                )}
+                {sticker.type === "plane" && (
+                  <div className="p-2 rounded-2xl bg-sky-100/90 border-2 border-blue-400 shadow-md">
+                    <svg className="w-7 h-7 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                    </svg>
+                  </div>
+                )}
+                {sticker.type === "planet" && (
+                  <div className="p-2 rounded-full bg-rose-100/90 border-2 border-rose-400 shadow-md">
+                    <svg className="w-8 h-8" viewBox="0 0 40 40" fill="none">
+                      <circle cx="20" cy="20" r="10" fill="#FB7185" />
+                      <ellipse cx="20" cy="20" rx="18" ry="5.5" transform="rotate(-20 20 20)" stroke="#2563EB" strokeWidth="2" />
+                    </svg>
+                  </div>
+                )}
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="relative z-20 grid lg:grid-cols-12 gap-10 items-center">
+            {/* Left Column: Exact Hero Introduction Block */}
+            <div className="lg:col-span-7 space-y-5">
+              {/* Top Status Pills Row (3 compact pill badges) */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/90 border border-emerald-400/70 text-emerald-800 text-xs font-semibold shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Open for Data Analyst Intern
+                </span>
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-sky-100/90 border border-blue-400/60 text-blue-700 font-mono text-xs font-semibold shadow-sm">
+                  FTU · Digital Marketing
+                </span>
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-rose-100/90 border border-rose-400/60 text-rose-700 font-mono text-xs font-semibold shadow-sm">
+                  Hà Nội VN
+                </span>
+              </div>
+
+              {/* Main Display Headline — Exact wording, colors, NO Scorpio symbol */}
+              <h1 className="font-display font-extrabold tracking-tight leading-[1.08] text-4xl sm:text-5xl md:text-[56px]">
+                <span className="block">
+                  <span className="text-[#16A34A]">Xin chào</span>
+                  <span className="text-[#0F172A]">, I'm</span>
+                </span>
+                <span className="block mt-1">
+                  <span className="text-[#E11D48]">Nguyễn Thị </span>
+                  <span className="text-[#2563EB]">Nhiên</span>
+                </span>
+              </h1>
+
+              {/* Subtitle / Role Line */}
+              <p className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#2563EB]">
+                DATA ANALYST INTERN &nbsp;|&nbsp; THỰC TẬP SINH PHÂN TÍCH DỮ LIỆU
+              </p>
+
+              {/* Introductory Paragraph */}
+              <p className="font-sans text-base sm:text-lg text-slate-800 leading-relaxed max-w-2xl">
+                Sinh viên chuyên ngành <strong className="text-slate-950 font-bold">Digital Marketing</strong> tại{" "}
+                <strong className="text-slate-950 font-bold">Trường Đại học Ngoại thương (FTU)</strong> với định hướng
+                phân tích dữ liệu &amp; nghiên cứu thị trường — kết hợp{" "}
+                <strong className="text-emerald-700 font-bold">Excel</strong>,{" "}
+                <strong className="text-blue-700 font-bold">SQL</strong>,{" "}
+                <strong className="text-rose-700 font-bold">Google Forms/Sheets</strong> và góc nhìn tâm lý hành vi.
+              </p>
+
+              {/* CTAs + Reset Stickers */}
+              <div className="flex flex-wrap items-center gap-3 pt-2 no-print">
+                <a
+                  href="#projects"
+                  className="px-6 py-3 rounded-full font-display text-sm font-bold text-white bg-gradient-to-r from-emerald-500 via-blue-600 to-rose-500 shadow-lg hover:shadow-xl hover:scale-[1.03] active:scale-95 transition-all"
+                >
+                  Explore Projects →
+                </a>
+                <a
+                  href="#contact"
+                  className="px-6 py-3 rounded-full font-display text-sm font-bold text-blue-700 bg-sky-100/90 border border-blue-300 hover:bg-sky-200/80 transition-colors"
+                >
+                  Let's Connect ✈
+                </a>
+                <button
+                  onClick={() => setStickerResetKey((k) => k + 1)}
+                  title="Return tossed stickers to their starting spots"
+                  className="px-4 py-2.5 rounded-full font-mono text-xs font-semibold text-slate-700 bg-emerald-100/80 border border-emerald-300 hover:bg-emerald-200/70 transition-colors"
+                >
+                  ↻ Reset Stickers
+                </button>
+              </div>
+            </div>
+
+            {/* Right Column: Interactive Wiggling Portrait Frame + Change Photo Anytime */}
+            <div className="lg:col-span-5 flex flex-col items-center">
+              <motion.div
+                key={wiggleKey}
+                onClick={triggerWiggle}
+                whileHover={{
+                  rotate: [0, -4, 4, -3, 2, 0],
+                  scale: 1.04,
+                  transition: { duration: 0.55, type: "spring", stiffness: 320 }
+                }}
+                whileTap={{
+                  scale: 0.94,
+                  rotate: [0, 7, -7, 4, 0],
+                  transition: { duration: 0.4 }
+                }}
+                animate={{
+                  rotate: wiggleKey > 0 ? [0, -6, 6, -4, 3, 0] : 0,
+                  scale: wiggleKey > 0 ? [1, 1.06, 0.97, 1.02, 1] : 1,
+                }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+                className="relative cursor-pointer select-none group"
+              >
+                {/* Colorful Glowing Orbit Frame */}
+                <div className="absolute -inset-3 rounded-[2.4rem] bg-gradient-to-tr from-emerald-400 via-sky-400 to-rose-400 opacity-60 blur-md group-hover:opacity-85 transition-opacity"></div>
+
+                <div className="relative w-64 h-72 sm:w-72 sm:h-80 rounded-[2rem] p-2.5 bg-gradient-to-br from-sky-200 via-emerald-100 to-rose-200 border-2 border-blue-400/60 shadow-2xl">
+                  <div className="w-full h-full rounded-[1.5rem] overflow-hidden bg-gradient-to-b from-sky-100 via-teal-50 to-rose-100 flex items-center justify-center relative">
+                    {photoSrc ? (
+                      <img src={photoSrc} alt="Nguyễn Thị Nhiên" className="w-full h-full object-cover" />
+                    ) : (
+                      /* Default Illustrated Data Explorer Avatar */
+                      <svg viewBox="0 0 240 260" className="w-full h-full">
+                        <defs>
+                          <linearGradient id="avatarSky" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stopColor="#BAE6FD" />
+                            <stop offset="55%" stopColor="#A7F3D0" />
+                            <stop offset="100%" stopColor="#FECDD3" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="240" height="260" fill="url(#avatarSky)" />
+                        <circle cx="42" cy="44" r="14" fill="#38BDF8" opacity="0.4" />
+                        <circle cx="200" cy="52" r="9" fill="#FB7185" opacity="0.5" />
+                        <ellipse cx="120" cy="245" rx="78" ry="42" fill="#2563EB" />
+                        <path d="M84 212 Q120 232 156 212" stroke="#34D399" strokeWidth="5" fill="none" strokeLinecap="round" />
+                        {/* Hair & Face */}
+                        <path d="M68 128 C68 68, 172 68, 172 128 L178 186 C178 195, 62 195, 62 186 Z" fill="#1E293B" />
+                        <circle cx="120" cy="126" r="40" fill="#FDE2D4" />
+                        <path d="M82 118 C95 92, 148 92, 158 118 C144 106, 98 106, 82 118 Z" fill="#1E293B" />
+                        {/* Cheerful eyes & glasses */}
+                        <circle cx="104" cy="126" r="11" stroke="#2563EB" strokeWidth="2.5" fill="rgba(255,255,255,0.25)" />
+                        <circle cx="136" cy="126" r="11" stroke="#2563EB" strokeWidth="2.5" fill="rgba(255,255,255,0.25)" />
+                        <line x1="115" y1="126" x2="125" y2="126" stroke="#2563EB" strokeWidth="2.5" />
+                        <circle cx="104" cy="126" r="2.8" fill="#0F172A" />
+                        <circle cx="136" cy="126" r="2.8" fill="#0F172A" />
+                        <path d="M111 143 Q120 151 129 143" stroke="#E11D48" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+                        {/* Floating analytics badge */}
+                        <rect x="150" y="168" width="66" height="28" rx="10" fill="#ECFDF5" stroke="#10B981" strokeWidth="2" />
+                        <text x="183" y="186" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#047857" fontFamily="monospace">SQL+XLS</text>
+                      </svg>
+                    )}
+
+                    {/* Playful Wiggle Hint Pill */}
+                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-sky-100/90 border border-sky-300 font-mono text-[10px] font-bold text-blue-700 shadow-sm">
+                      ✦ Touch to wiggle!
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Change Photo Anytime Button */}
+              <div className="mt-4 flex items-center gap-2 no-print">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoUpload}
+                  className="hidden"
+                />
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-display text-xs font-bold text-slate-800 luminous-card hover:scale-105 transition-transform"
+                >
+                  <span>📷</span>
+                  <span>Change Photo</span>
+                </button>
+                {photoSrc && (
+                  <button
+                    onClick={() => {
+                      setPhotoSrc("");
+                      try { localStorage.removeItem("nhien_profile_photo"); } catch {}
+                    }}
+                    className="px-3 py-2 rounded-full font-mono text-[11px] font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 transition-colors"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // =========================================================================
+    // SECTION 2: ABOUT ME — INTERACTIVE EXPLORATION MAP ("About Map")
+    // =========================================================================
+    const MAP_WAYPOINTS = [
+      {
+        id: "ftu",
+        x: "16%",
+        y: "62%",
+        badge: "01 · ORIGIN",
+        title: "FTU Hà Nội Campus",
+        subtitle: "Digital Marketing (2025 – Hiện tại)",
+        color: "bg-blue-600 border-sky-200 text-white",
+        detail: "Là sinh viên chuyên ngành Digital Marketing tại Trường Đại học Ngoại thương (FTU). Kết hợp tư duy thương hiệu, hành vi khách hàng và phân tích định lượng để đọc vị thị trường."
+      },
+      {
+        id: "toolkit",
+        x: "42%",
+        y: "28%",
+        badge: "02 · DATA LAB",
+        title: "Excel & SQL Basecamp",
+        subtitle: "Data Cleaning & Querying",
+        color: "bg-emerald-600 border-emerald-200 text-white",
+        detail: "Thành thạo Microsoft Excel (SUMIF, COUNTIF, VLOOKUP, XLOOKUP, Pivot Table, Charts) và SQL (SELECT, JOIN, GROUP BY, HAVING, CTE, Subquery) để khai thác và tổng hợp dữ liệu sạch."
+      },
+      {
+        id: "survey",
+        x: "66%",
+        y: "66%",
+        badge: "03 · FIELDWORK",
+        title: "Market Survey Station",
+        subtitle: "Google Forms & Google Sheets",
+        color: "bg-rose-600 border-rose-200 text-white",
+        detail: "Kinh nghiệm thiết kế biểu mẫu khảo sát qua Google Forms, quản lý nhập liệu và tổng hợp dữ liệu thực tế trên Google Sheets, trình bày báo cáo rõ ràng bằng Word & PowerPoint."
+      },
+      {
+        id: "horizon",
+        x: "86%",
+        y: "30%",
+        badge: "04 · HORIZON",
+        title: "Data Analyst Career Orbit",
+        subtitle: "Short-term & Long-term Goals",
+        color: "bg-sky-600 border-blue-200 text-white",
+        detail: "Ngắn hạn: Thực tập sinh Phân tích dữ liệu — áp dụng Excel, SQL vào nghiên cứu thị trường & hành vi khách hàng. Dài hạn: Chuyên sâu Data Analytics hỗ trợ ra quyết định kinh doanh."
+      }
+    ];
+
+    const AboutMapSection = () => {
+      const [activePin, setActivePin] = useState(MAP_WAYPOINTS[0]);
+
+      return (
+        <section id="about-map" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100/90 px-3 py-1 rounded-full">
+                02 // EXPLORATION MAP
+              </span>
+              <h2 className="font-display text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">
+                About Me — <span className="text-blue-600">Interactive Journey Map</span>
+              </h2>
+            </div>
+            <p className="text-sm text-slate-700 max-w-md">
+              Click each landmark pin along the route to explore Nhiên's FTU background, data toolkit, and career trajectory.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+            {/* Interactive Illustrated Map Canvas */}
+            <div className="lg:col-span-7 relative min-h-[340px] sm:min-h-[380px] rounded-3xl luminous-card overflow-hidden p-4">
+              {/* Topographic / Space Contour SVG */}
+              <svg className="absolute inset-0 w-full h-full opacity-55" viewBox="0 0 700 400" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#E0F2FE" />
+                    <stop offset="50%" stopColor="#D1FAE5" />
+                    <stop offset="100%" stopColor="#FFE4E6" />
+                  </linearGradient>
+                </defs>
+                <rect width="700" height="400" fill="url(#mapBg)" />
+                {/* Contour waves */}
+                <path d="M0 110 Q180 40 340 120 T700 95" fill="none" stroke="#38BDF8" strokeWidth="1.2" opacity="0.5" />
+                <path d="M0 280 Q210 340 430 250 T700 310" fill="none" stroke="#34D399" strokeWidth="1.2" opacity="0.5" />
+                {/* Winding Exploration Route */}
+                <path
+                  d="M 110 248 C 190 248, 220 112, 294 112 C 380 112, 390 264, 462 264 C 540 264, 540 120, 602 120"
+                  fill="none"
+                  stroke="#2563EB"
+                  strokeWidth="4"
+                  strokeDasharray="10 8"
+                  strokeLinecap="round"
+                />
+                {/* Decorative Landmarks */}
+                <g transform="translate(80, 70)" opacity="0.5">
+                  <polygon points="0,35 20,0 40,35" fill="#10B981" />
+                  <polygon points="24,35 42,8 60,35" fill="#34D399" />
+                </g>
+                <g transform="translate(540, 290)" opacity="0.55">
+                  <circle cx="20" cy="20" r="18" fill="#FB7185" />
+                  <ellipse cx="20" cy="20" rx="30" ry="8" transform="rotate(-15 20 20)" stroke="#2563EB" strokeWidth="2" fill="none" />
+                </g>
+              </svg>
+
+              {/* Compass Rose */}
+              <div className="absolute top-4 right-4 w-12 h-12 rounded-full bg-sky-100/90 border border-blue-300 flex items-center justify-center font-mono text-[10px] font-bold text-blue-700 shadow-sm">
+                N ✦
+              </div>
+
+              {/* Clickable Waypoint Pins */}
+              {MAP_WAYPOINTS.map((wp) => {
+                const isSelected = activePin.id === wp.id;
+                return (
+                  <motion.button
+                    key={wp.id}
+                    onClick={() => setActivePin(wp)}
+                    whileHover={{ scale: 1.12 }}
+                    whileTap={{ scale: 0.94 }}
+                    style={{ left: wp.x, top: wp.y }}
+                    className="absolute -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center group"
+                  >
+                    <span
+                      className={`px-3 py-1.5 rounded-full border-2 font-display text-xs font-bold shadow-lg transition-all ${wp.color} ${
+                        isSelected ? "ring-4 ring-blue-400/50 scale-110" : "opacity-90"
+                      }`}
+                    >
+                      📍 {wp.title.split(" ")[0]}
+                    </span>
+                    <span className="mt-1 px-2 py-0.5 rounded bg-sky-50/90 border border-sky-200 font-mono text-[10px] font-bold text-slate-700 shadow-sm">
+                      {wp.badge}
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            {/* Active Waypoint Story Card */}
+            <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl luminous-card p-6 md:p-7">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activePin.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <span className="inline-block font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-100 text-blue-700">
+                    {activePin.badge}
+                  </span>
+                  <h3 className="font-display text-2xl font-extrabold text-slate-900 mt-3">{activePin.title}</h3>
+                  <p className="font-mono text-xs font-semibold text-emerald-700 mt-1">{activePin.subtitle}</p>
+                  <p className="text-slate-800 text-sm sm:text-base leading-relaxed mt-4">{activePin.detail}</p>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Quick Waypoint Tabs */}
+              <div className="mt-6 pt-4 border-t border-sky-200/80 grid grid-cols-2 gap-2">
+                {MAP_WAYPOINTS.map((wp) => (
+                  <button
+                    key={wp.id}
+                    onClick={() => setActivePin(wp)}
+                    className={`px-3 py-2 rounded-xl text-left text-xs font-semibold transition-all ${
+                      activePin.id === wp.id
+                        ? "bg-blue-600 text-white shadow"
+                        : "bg-sky-100/70 text-slate-700 hover:bg-sky-200/70"
+                    }`}
+                  >
+                    {wp.badge}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // =========================================================================
+    // SECTION 3: BY THE NUMBERS — CHECK-IN & STAMP MAP
+    // =========================================================================
+    const CHECKIN_STATIONS = [
+      {
+        id: "c1",
+        station: "Gate 01 · FTU",
+        number: 2025,
+        suffix: "",
+        label: "FTU Digital Marketing",
+        note: "Năm nhập học Đại học Ngoại thương — nền tảng tư duy kinh doanh & nghiên cứu thị trường.",
+        stampColor: "border-blue-600 text-blue-700 bg-sky-100/90",
+        accent: "text-blue-600"
+      },
+      {
+        id: "c2",
+        station: "Gate 02 · EXCEL",
+        number: 11,
+        suffix: "+",
+        label: "Excel Core Functions & Tools",
+        note: "SUM, AVERAGE, COUNT, IF, SUMIF, COUNTIF, VLOOKUP, XLOOKUP, Sort/Filter, Pivot & Charts.",
+        stampColor: "border-emerald-600 text-emerald-700 bg-emerald-100/90",
+        accent: "text-emerald-600"
+      },
+      {
+        id: "c3",
+        station: "Gate 03 · SQL",
+        number: 8,
+        suffix: "+",
+        label: "SQL Query Patterns",
+        note: "SELECT, WHERE, ORDER BY, GROUP BY, HAVING, JOIN, Subquery & CTE.",
+        stampColor: "border-rose-600 text-rose-700 bg-rose-100/90",
+        accent: "text-rose-600"
+      },
+      {
+        id: "c4",
+        station: "Gate 04 · LANGS",
+        number: 3,
+        suffix: "",
+        label: "Languages on Radar",
+        note: "Tiếng Việt (Bản ngữ), Tiếng Anh (Giao tiếp & đọc hiểu), Tiếng Đức (Sơ cấp).",
+        stampColor: "border-teal-600 text-teal-700 bg-teal-100/90",
+        accent: "text-teal-600"
+      }
+    ];
+
+    const CountUpNumber = ({ target, suffix, active }) => {
+      const [val, setVal] = useState(0);
+      useEffect(() => {
+        if (!active) {
+          setVal(0);
+          return;
+        }
+        let start = 0;
+        const duration = 650;
+        const stepTime = 24;
+        const steps = Math.max(1, Math.floor(duration / stepTime));
+        const inc = target / steps;
+        const timer = setInterval(() => {
+          start += inc;
+          if (start >= target) {
+            setVal(target);
+            clearInterval(timer);
+          } else {
+            setVal(Math.floor(start));
+          }
+        }, stepTime);
+        return () => clearInterval(timer);
+      }, [active, target]);
+
+      return <span>{active ? `${val}${suffix}` : "—"}</span>;
+    };
+
+    const CheckInNumbersSection = () => {
+      const [checkedIds, setCheckedIds] = useState(["c1", "c2"]);
+
+      const toggleCheckIn = (id) => {
+        setCheckedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      };
+
+      const checkAll = () => setCheckedIds(CHECKIN_STATIONS.map((s) => s.id));
+      const resetAll = () => setCheckedIds([]);
+
+      return (
+        <section id="checkin-numbers" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-rose-700 bg-rose-100/90 px-3 py-1 rounded-full">
+                03 // CHECK-IN & STAMP MAP
+              </span>
+              <h2 className="font-display text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">
+                By The Numbers — <span className="text-emerald-600">Check-In Stations</span>
+              </h2>
+            </div>
+            <div className="flex items-center gap-2 no-print">
+              <button
+                onClick={checkAll}
+                className="px-4 py-2 rounded-full font-display text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-blue-600 shadow hover:scale-105 transition-transform"
+              >
+                ✓ Check In All ({checkedIds.length}/{CHECKIN_STATIONS.length})
+              </button>
+              <button
+                onClick={resetAll}
+                className="px-3.5 py-2 rounded-full font-mono text-xs font-semibold text-slate-700 bg-sky-100 hover:bg-sky-200 transition-colors"
+              >
+                Reset Stamps
+              </button>
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {CHECKIN_STATIONS.map((st) => {
+              const isChecked = checkedIds.includes(st.id);
+              return (
+                <motion.div
+                  key={st.id}
+                  onClick={() => toggleCheckIn(st.id)}
+                  whileHover={{ y: -4 }}
+                  className="relative cursor-pointer rounded-3xl luminous-card p-6 overflow-hidden transition-all"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                      {st.station}
+                    </span>
+                    {!isChecked && (
+                      <span className="font-mono text-[10px] font-bold text-blue-600 bg-sky-100 px-2 py-0.5 rounded-full animate-pulse">
+                        Tap to Check-in
+                      </span>
+                    )}
+                  </div>
+
+                  <div className={`font-display text-4xl font-extrabold mt-4 ${st.accent}`}>
+                    <CountUpNumber target={st.number} suffix={st.suffix} active={isChecked} />
+                  </div>
+                  <h3 className="font-display text-base font-bold text-slate-900 mt-1">{st.label}</h3>
+                  <p className="text-xs text-slate-700 mt-2 leading-relaxed">{st.note}</p>
+
+                  {/* Ink Stamp Animation */}
+                  <AnimatePresence>
+                    {isChecked && (
+                      <motion.div
+                        initial={{ scale: 2.1, rotate: -22, opacity: 0 }}
+                        animate={{ scale: 1, rotate: -10, opacity: 1 }}
+                        exit={{ scale: 0.7, opacity: 0 }}
+                        transition={{ type: "spring", stiffness: 360, damping: 18 }}
+                        className={`mt-4 inline-block px-3 py-1 rounded-lg border-2 border-dashed font-mono text-[11px] font-extrabold tracking-widest uppercase shadow-sm ${st.stampColor}`}
+                      >
+                        ★ CHECKED IN ★
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
+          </div>
+        </section>
+      );
+    };
+
+    // =========================================================================
+    // SECTION 4: FEATURED PROJECTS (Unique Custom SVG Cover Illustrations)
+    // =========================================================================
+    const PROJECTS_DATA = [
+      {
+        id: "p1",
+        category: "Market Research",
+        title: "Gen Z Beverage Survey & Preference Analytics",
+        tools: ["Google Forms", "Google Sheets", "Excel Pivot", "Charts"],
+        metric: "320+ Survey Responses",
+        summary:
+          "Thiết kế bảng hỏi hành vi tiêu dùng đồ uống của sinh viên Hà Nội bằng Google Forms, làm sạch dữ liệu trên Google Sheets và trực quan hóa phân khúc giá trên Excel Pivot Table.",
+        insights: [
+          "68% sinh viên ưu tiên mức giá 25k–39k VND kèm ưu đãi combo buổi chiều.",
+          "Phát hiện nhóm khách hàng nữ quan tâm bao bì & review mạng xã hội cao hơn 1.4x.",
+          "Đề xuất khung giờ Flash Sale 14h–16h giúp mô phỏng tăng 18% tỷ lệ chuyển đổi."
+        ],
+        illustration: (
+          /* Illustration 1: Beverage Survey Funnel & Demographics Pie */
+          <svg viewBox="0 0 360 190" className="w-full h-full">
+            <defs>
+              <linearGradient id="proj1Bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#D1FAE5" />
+                <stop offset="100%" stopColor="#BAE6FD" />
+              </linearGradient>
+            </defs>
+            <rect width="360" height="190" fill="url(#proj1Bg)" />
+            {/* Survey Cup Illustration */}
+            <rect x="42" y="54" width="54" height="86" rx="10" fill="#ECFDF5" stroke="#10B981" strokeWidth="3" />
+            <path d="M42 84 H96" stroke="#10B981" strokeWidth="2.5" />
+            <rect x="52" y="34" width="34" height="20" rx="5" fill="#34D399" />
+            <line x1="74" y1="16" x2="66" y2="54" stroke="#EF4444" strokeWidth="4" strokeLinecap="round" />
+            {/* Donut Chart */}
+            <circle cx="176" cy="96" r="40" fill="none" stroke="#38BDF8" strokeWidth="18" />
+            <circle cx="176" cy="96" r="40" fill="none" stroke="#10B981" strokeWidth="18" strokeDasharray="145 252" />
+            <circle cx="176" cy="96" r="40" fill="none" stroke="#FB7185" strokeWidth="18" strokeDasharray="55 252" strokeDashoffset="-145" />
+            <text x="176" y="101" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#0F172A" fontFamily="monospace">68%</text>
+            {/* Response Bars */}
+            <rect x="242" y="52" width="88" height="18" rx="6" fill="#2563EB" opacity="0.85" />
+            <rect x="242" y="84" width="66" height="18" rx="6" fill="#10B981" opacity="0.85" />
+            <rect x="242" y="116" width="48" height="18" rx="6" fill="#EF4444" opacity="0.85" />
+          </svg>
+        )
+      },
+      {
+        id: "p2",
+        category: "SQL & Database",
+        title: "E-Commerce Customer Cohort & Retention SQL",
+        tools: ["SQL JOIN", "CTE", "GROUP BY", "HAVING", "Subquery"],
+        metric: "4 Relational Tables",
+        summary:
+          "Truy vấn bộ dữ liệu đơn hàng giả lập bằng SQL: kết hợp bảng Orders, Customers, Products và Campaigns thông qua JOIN & CTE để tính tỷ lệ mua lại theo từng tháng.",
+        insights: [
+          "Sử dụng CTE chia nhóm khách hàng theo tháng mua đầu tiên (Cohort Month).",
+          "Lọc phân khúc VIP với HAVING COUNT(order_id) >= 3 và tổng chi tiêu vượt ngưỡng.",
+          "Phát hiện nhóm khách hàng đến từ Referral giữ chân cao hơn 22% sau 60 ngày."
+        ],
+        illustration: (
+          /* Illustration 2: Relational SQL Tables & Cohort Heatmap */
+          <svg viewBox="0 0 360 190" className="w-full h-full">
+            <defs>
+              <linearGradient id="proj2Bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#DBEAFE" />
+                <stop offset="100%" stopColor="#E0E7FF" />
+              </linearGradient>
+            </defs>
+            <rect width="360" height="190" fill="url(#proj2Bg)" />
+            {/* Connected DB Nodes */}
+            <rect x="28" y="34" width="92" height="52" rx="8" fill="#EFF6FF" stroke="#2563EB" strokeWidth="2.5" />
+            <rect x="28" y="34" width="92" height="16" rx="6" fill="#2563EB" />
+            <text x="74" y="45" textAnchor="middle" fontSize="9" fill="#FFF" fontFamily="monospace" fontWeight="bold">ORDERS</text>
+            <rect x="28" y="112" width="92" height="52" rx="8" fill="#ECFDF5" stroke="#10B981" strokeWidth="2.5" />
+            <rect x="28" y="112" width="92" height="16" rx="6" fill="#10B981" />
+            <text x="74" y="123" textAnchor="middle" fontSize="9" fill="#FFF" fontFamily="monospace" fontWeight="bold">CUSTOMERS</text>
+            <path d="M120 60 H158 V138 H120" fill="none" stroke="#EF4444" strokeWidth="2.5" strokeDasharray="4 4" />
+            <circle cx="158" cy="99" r="14" fill="#EF4444" />
+            <text x="158" y="103" textAnchor="middle" fontSize="8" fill="#FFF" fontWeight="bold" fontFamily="monospace">JOIN</text>
+            {/* Cohort Heatmap Grid */}
+            <g transform="translate(198, 42)">
+              {[0,1,2,3].map(r => [0,1,2,3].map(c => (
+                c >= r ? null :
+                <rect key={`${r}-${c}`} x={c*32} y={r*26} width="26" height="20" rx="4" fill={c===0 ? "#2563EB" : c===1 ? "#38BDF8" : "#34D399"} opacity={1 - c*0.18} />
+              )))}
+              <rect x="0" y="0" width="26" height="20" rx="4" fill="#2563EB" />
+              <rect x="32" y="0" width="26" height="20" rx="4" fill="#38BDF8" />
+              <rect x="64" y="0" width="26" height="20" rx="4" fill="#10B981" />
+              <rect x="96" y="0" width="26" height="20" rx="4" fill="#FB7185" />
+            </g>
+          </svg>
+        )
+      },
+      {
+        id: "p3",
+        category: "Excel & Reporting",
+        title: "Campus Retail Pricing & Promotion Dashboard",
+        tools: ["XLOOKUP", "SUMIF / COUNTIF", "Pivot Table", "Excel Charts"],
+        metric: "1,500+ SKU Rows",
+        summary:
+          "Chuẩn hóa bảng dữ liệu bán lẻ bằng XLOOKUP và các hàm điều kiện SUMIF/COUNTIF, xây dựng Pivot Table theo dõi biên lợi nhuận trước và sau chiến dịch khuyến mãi.",
+        insights: [
+          "Đối chiếu mã sản phẩm và tồn kho tự động bằng XLOOKUP giảm sai sót nhập tay.",
+          "Nhóm sản phẩm văn phòng phẩm có độ co giãn giá thấp, không cần giảm giá sâu.",
+          "Trình bày báo cáo tổng kết trực quan bằng PowerPoint phục vụ quyết định nhập hàng."
+        ],
+        illustration: (
+          /* Illustration 3: Price Tag + Combo Line/Bar Excel Chart */
+          <svg viewBox="0 0 360 190" className="w-full h-full">
+            <defs>
+              <linearGradient id="proj3Bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FFE4E6" />
+                <stop offset="100%" stopColor="#FEF3C7" />
+              </linearGradient>
+            </defs>
+            <rect width="360" height="190" fill="url(#proj3Bg)" />
+            {/* Price Tag */}
+            <path d="M36 52 H96 L116 74 L96 96 H36 Z" fill="#EF4444" />
+            <circle cx="50" cy="74" r="5" fill="#FFE4E6" />
+            <text x="76" y="79" textAnchor="middle" fontSize="13" fill="#FFF" fontWeight="bold" fontFamily="monospace">-20%</text>
+            {/* Bar + Trendline Chart */}
+            <rect x="148" y="102" width="24" height="48" rx="4" fill="#10B981" />
+            <rect x="184" y="74" width="24" height="76" rx="4" fill="#34D399" />
+            <rect x="220" y="54" width="24" height="96" rx="4" fill="#2563EB" />
+            <rect x="256" y="84" width="24" height="66" rx="4" fill="#38BDF8" />
+            <rect x="292" y="42" width="24" height="108" rx="4" fill="#EF4444" />
+            <polyline points="160,96 196,68 232,48 268,78 304,36" fill="none" stroke="#0F172A" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="304" cy="36" r="5" fill="#EF4444" stroke="#FFF" strokeWidth="2" />
+          </svg>
+        )
+      },
+      {
+        id: "p4",
+        category: "Market Research",
+        title: "Social Funnel & Consumer Trigger Diagnostics",
+        tools: ["Google Sheets", "PowerPoint", "Consumer Psych", "Charts"],
+        metric: "3-Stage Funnel Audit",
+        summary:
+          "Phân tích dữ liệu phễu tiếp thị nội dung (Impression → Click → Form Submit) kết hợp nguyên lý tâm lý học hành vi (Social Proof & Friction Reduction) để tối ưu tỷ lệ đăng ký.",
+        insights: [
+          "Rút gọn số trường nhập liệu trên Google Forms giúp tỷ lệ hoàn tất tăng từ 41% lên 63%.",
+          "Bổ sung huy hiệu 'Đã có 200+ sinh viên tham gia' tạo hiệu ứng bằng chứng xã hội.",
+          "Tổng hợp dashboard theo tuần trên Google Sheets phục vụ đánh giá hiệu suất kênh."
+        ],
+        illustration: (
+          /* Illustration 4: Multi-Stage Funnel & Orbital Radar */
+          <svg viewBox="0 0 360 190" className="w-full h-full">
+            <defs>
+              <linearGradient id="proj4Bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#E0F2FE" />
+                <stop offset="60%" stopColor="#FCE7F3" />
+                <stop offset="100%" stopColor="#D1FAE5" />
+              </linearGradient>
+            </defs>
+            <rect width="360" height="190" fill="url(#proj4Bg)" />
+            {/* Conversion Funnel */}
+            <polygon points="40,36 168,36 146,72 62,72" fill="#2563EB" opacity="0.9" />
+            <polygon points="66,78 142,78 128,114 80,114" fill="#10B981" opacity="0.9" />
+            <polygon points="84,120 124,120 114,156 94,156" fill="#EF4444" opacity="0.9" />
+            <text x="104" y="58" textAnchor="middle" fontSize="10" fill="#FFF" fontFamily="monospace">AWARENESS</text>
+            <text x="104" y="100" textAnchor="middle" fontSize="10" fill="#FFF" fontFamily="monospace">INTEREST</text>
+            <text x="104" y="142" textAnchor="middle" fontSize="9" fill="#FFF" fontFamily="monospace">ACTION</text>
+            {/* Behavioral Radar */}
+            <circle cx="268" cy="96" r="54" fill="none" stroke="#2563EB" strokeWidth="1.5" strokeDasharray="5 5" />
+            <circle cx="268" cy="96" r="34" fill="none" stroke="#10B981" strokeWidth="1.5" />
+            <polygon points="268,48 308,92 282,138 232,118 242,72" fill="#FB7185" fillOpacity="0.4" stroke="#E11D48" strokeWidth="2.5" />
+          </svg>
+        )
+      }
+    ];
+
+    const ProjectsSection = () => {
+      const [filter, setFilter] = useState("All");
+      const [selectedProject, setSelectedProject] = useState(null);
+      const categories = ["All", "Market Research", "SQL & Database", "Excel & Reporting"];
+
+      const filtered = filter === "All" ? PROJECTS_DATA : PROJECTS_DATA.filter((p) => p.category === filter);
+
+      return (
+        <section id="projects" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-blue-700 bg-sky-100/90 px-3 py-1 rounded-full">
+                04 // FEATURED CASE STUDIES
+              </span>
+              <h2 className="font-display text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">
+                Featured <span className="text-rose-600">Projects</span>
+              </h2>
+            </div>
+
+            {/* Category Filter Tabs */}
+            <div className="flex flex-wrap gap-2 no-print">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setFilter(cat)}
+                  className={`px-4 py-2 rounded-full font-display text-xs font-bold transition-all ${
+                    filter === cat
+                      ? "bg-blue-600 text-white shadow-md"
+                      : "luminous-card text-slate-700 hover:text-blue-700"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {filtered.map((proj) => (
+              <motion.article
+                key={proj.id}
+                layout
+                whileHover={{ y: -5 }}
+                onClick={() => setSelectedProject(proj)}
+                className="cursor-pointer rounded-3xl luminous-card overflow-hidden flex flex-col group print-break-inside-avoid"
+              >
+                {/* Unique Custom Cover Illustration */}
+                <div className="h-48 w-full overflow-hidden border-b border-sky-200/70 relative">
+                  <div className="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    {proj.illustration}
+                  </div>
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-sky-100/95 border border-sky-300 font-mono text-[11px] font-bold text-blue-800 shadow-sm">
+                    {proj.category}
+                  </span>
+                  <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-emerald-100/95 border border-emerald-300 font-mono text-[11px] font-bold text-emerald-800 shadow-sm">
+                    {proj.metric}
+                  </span>
+                </div>
+
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-display text-xl font-extrabold text-slate-900 group-hover:text-blue-700 transition-colors">
+                      {proj.title}
+                    </h3>
+                    <p className="text-sm text-slate-700 mt-2 leading-relaxed">{proj.summary}</p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-sky-200/70 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap gap-1.5">
+                      {proj.tools.map((t) => (
+                        <span key={t} className="px-2.5 py-1 rounded-lg bg-sky-100/80 text-blue-800 font-mono text-[11px] font-semibold">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="font-display text-xs font-bold text-rose-600 group-hover:translate-x-1 transition-transform">
+                      Case Study →
+                    </span>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          {/* Case Study Modal */}
+          <AnimatePresence>
+            {selectedProject && (
+              <div
+                className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm no-print"
+                onClick={() => setSelectedProject(null)}
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: 12 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-full max-w-2xl rounded-3xl luminous-card overflow-hidden shadow-2xl border border-blue-300"
+                >
+                  <div className="h-44 relative">
+                    {selectedProject.illustration}
+                    <button
+                      onClick={() => setSelectedProject(null)}
+                      className="absolute top-3 right-3 w-9 h-9 rounded-full bg-rose-100 text-rose-700 font-bold hover:bg-rose-200 shadow"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <div className="p-6 md:p-7">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">
+                        {selectedProject.category}
+                      </span>
+                      <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">
+                        {selectedProject.metric}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-2xl font-extrabold text-slate-900">{selectedProject.title}</h3>
+                    <p className="text-sm text-slate-700 mt-3 leading-relaxed">{selectedProject.summary}</p>
+
+                    <div className="mt-5">
+                      <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-rose-700 mb-2">
+                        Key Analytical Findings
+                      </h4>
+                      <ul className="space-y-2">
+                        {selectedProject.insights.map((ins, idx) => (
+                          <li key={idx} className="flex items-start gap-2 text-sm text-slate-800">
+                            <span className="text-emerald-600 font-bold mt-0.5">✦</span>
+                            <span>{ins}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>
+        </section>
+      );
+    };
+
+    // =========================================================================
+    // SECTION 5: DATA COLLECTION & REPORTING (4-Tab Desktop) + SOFT SKILLS PHONE
+    // =========================================================================
+    const DESKTOP_TABS = [
+      {
+        id: "collection",
+        label: "1. Data Collection",
+        cursorPos: { x: 85, y: 18 },
+        accent: "text-emerald-700 bg-emerald-100",
+        heading: "Google Forms & Google Sheets Workflow",
+        desc: "Thiết kế bảng hỏi khảo sát có cấu trúc logic, kiểm soát dữ liệu đầu vào và đồng bộ trực tiếp về Google Sheets để quản lý tập trung.",
+        items: [
+          "Google Forms: Thiết kế biểu mẫu, phân nhánh câu hỏi & thu thập phản hồi khảo sát.",
+          "Google Sheets: Nhập liệu, chuẩn hóa định dạng, loại bỏ bản ghi trùng lặp.",
+          "Data Hygiene: Kiểm tra giá trị thiếu (missing values) trước khi đưa vào phân tích."
+        ],
+        snippet: `=QUERY(Responses!A2:F, "SELECT B, C, COUNT(D) WHERE E IS NOT NULL GROUP BY B, C")`
+      },
+      {
+        id: "excel",
+        label: "2. Excel",
+        cursorPos: { x: 225, y: 18 },
+        accent: "text-blue-700 bg-sky-100",
+        heading: "Microsoft Excel Processing & Pivot Analytics",
+        desc: "Xử lý, đối chiếu và tổng hợp dữ liệu bảng tính phục vụ báo cáo kinh doanh và nghiên cứu hành vi khách hàng.",
+        items: PROFILE_DATA.skills.excel,
+        snippet: `=XLOOKUP(A2, SKU_Master!$A$2:$A$500, SKU_Master!$D$2:$D$500, "Not Found")`
+      },
+      {
+        id: "sql",
+        label: "3. SQL",
+        cursorPos: { x: 350, y: 18 },
+        accent: "text-rose-700 bg-rose-100",
+        heading: "SQL Querying & Multi-Table Exploration",
+        desc: "Khai thác dữ liệu từ hệ thống cơ sở dữ liệu quan hệ, gộp bảng và tổng hợp chỉ số kinh doanh theo phân khúc.",
+        items: PROFILE_DATA.skills.sql,
+        snippet: `WITH monthly_cohort AS (\n  SELECT customer_id, DATE_TRUNC('month', order_date) AS m\n  FROM orders GROUP BY 1, 2\n)\nSELECT m, COUNT(DISTINCT customer_id) FROM monthly_cohort GROUP BY 1 HAVING COUNT(*) > 10;`
+      },
+      {
+        id: "reporting",
+        label: "4. Reporting & Insights",
+        cursorPos: { x: 500, y: 18 },
+        accent: "text-teal-700 bg-teal-100",
+        heading: "Microsoft Word, PowerPoint & Storytelling",
+        desc: "Chuyển hóa số liệu khô khan thành báo cáo trực quan, kết hợp góc nhìn Digital Marketing & tâm lý khách hàng.",
+        items: [
+          "Microsoft Word: Soạn thảo báo cáo phân tích thị trường mạch lạc, chuẩn mực.",
+          "Microsoft PowerPoint: Thiết kế slide trình bày insight súc tích theo cấu trúc vấn đề → dữ liệu → đề xuất.",
+          "Charts & Visuals: Lựa chọn biểu đồ phù hợp (Bar, Line, Pie) giúp người đọc nắm bắt xu hướng ngay lập tức."
+        ],
+        snippet: `Insight Formula: [Observation from Data] + [Behavioral "Why"] → [Actionable Recommendation]`
+      }
+    ];
+
+    const SOFT_SKILL_WIDGETS = [
+      {
+        id: "w1",
+        title: "Communication & Teamwork",
+        vi: "Giao tiếp & phối hợp làm việc nhóm",
+        color: "from-emerald-400 to-teal-500",
+        cardBg: "bg-emerald-50/90 border-emerald-300",
+        status: "Team Sync Active",
+        toggleText: "Ready to collaborate"
+      },
+      {
+        id: "w2",
+        title: "Responsibility & Work Ethic",
+        vi: "Tinh thần trách nhiệm & thái độ nghiêm túc",
+        color: "from-rose-500 to-red-500",
+        cardBg: "bg-rose-50/90 border-rose-300",
+        status: "100% Ownership",
+        toggleText: "Detail-oriented delivery"
+      },
+      {
+        id: "w3",
+        title: "Proactive Learning",
+        vi: "Chủ động học hỏi & tiếp thu kiến thức mới",
+        color: "from-blue-500 to-sky-500",
+        cardBg: "bg-sky-50/90 border-sky-300",
+        status: "Daily Growth +1",
+        toggleText: "Always leveling up"
+      },
+      {
+        id: "w4",
+        title: "Adaptability",
+        vi: "Khả năng thích nghi môi trường làm việc mới",
+        color: "from-emerald-500 via-sky-500 to-rose-500",
+        cardBg: "bg-blue-50/90 border-blue-300",
+        status: "Fast Onboarding",
+        toggleText: "Flexible & resilient"
+      }
+    ];
+
+    const DataAndSkillsSection = () => {
+      const [activeTab, setActiveTab] = useState(DESKTOP_TABS[0]);
+      const [activeWidgets, setActiveWidgets] = useState({ w1: true, w2: true, w3: false, w4: true });
+
+      const toggleWidget = (id) => setActiveWidgets((prev) => ({ ...prev, [id]: !prev[id] }));
+
+      return (
+        <section id="data-skills" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-20">
+          <div className="mb-8">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100/90 px-3 py-1 rounded-full">
+              05 // DATA WORKFLOW &amp; SOFT SKILLS
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">
+              Data Collection &amp; Reporting + <span className="text-blue-600">Soft Skills Phone</span>
+            </h2>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            {/* A. 4-Tab Desktop Interface with Visible Interactive Mouse Cursor */}
+            <div className="lg:col-span-8 rounded-3xl luminous-card overflow-hidden border-2 border-blue-300/70 shadow-xl">
+              {/* Desktop Window Title Bar */}
+              <div className="px-5 py-3 bg-gradient-to-r from-sky-200/80 via-emerald-100/80 to-rose-100/80 border-b border-sky-200 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span className="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span className="w-3 h-3 rounded-full bg-emerald-500"></span>
+                  <span className="ml-3 font-mono text-xs font-bold text-slate-700">
+                    nhien_analytics_workspace.app
+                  </span>
+                </div>
+                <span className="font-mono text-[11px] font-semibold text-blue-700 hidden sm:inline">
+                  Data Collection &amp; Reporting
+                </span>
+              </div>
+
+              {/* 4 Tabs Bar + Animated Visible Mouse Cursor */}
+              <div className="relative px-4 pt-3 pb-2 bg-sky-50/70 border-b border-sky-200/80 flex flex-wrap gap-2">
+                {DESKTOP_TABS.map((tab) => {
+                  const isActive = activeTab.id === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab)}
+                      className={`px-3.5 py-2 rounded-xl font-display text-xs sm:text-sm font-bold transition-all ${
+                        isActive
+                          ? "bg-blue-600 text-white shadow-md"
+                          : "bg-sky-100/80 text-slate-700 hover:bg-sky-200/70"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+
+                {/* Visible Interactive SVG Mouse Cursor */}
+                <motion.div
+                  animate={{ x: activeTab.cursorPos.x, y: activeTab.cursorPos.y }}
+                  transition={{ type: "spring", stiffness: 260, damping: 22 }}
+                  className="hidden md:block absolute top-3 left-4 pointer-events-none z-20"
+                >
+                  <svg className="w-6 h-6 drop-shadow-md" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 2L19 11L12 13L9 20L4 2Z" fill="#0F172A" stroke="#FFF" strokeWidth="1.5" />
+                  </svg>
+                </motion.div>
+              </div>
+
+              {/* Tab Body */}
+              <div className="p-6 md:p-7 min-h-[320px]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeTab.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <span className={`inline-block font-mono text-xs font-bold px-3 py-1 rounded-full ${activeTab.accent}`}>
+                      {activeTab.label}
+                    </span>
+                    <h3 className="font-display text-2xl font-extrabold text-slate-900 mt-3">
+                      {activeTab.heading}
+                    </h3>
+                    <p className="text-sm text-slate-700 mt-2 leading-relaxed">{activeTab.desc}</p>
+
+                    <ul className="mt-4 space-y-2.5">
+                      {activeTab.items.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-800">
+                          <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                            ✓
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-5 p-4 rounded-2xl bg-slate-900 text-sky-300 font-mono text-xs overflow-x-auto shadow-inner">
+                      <div className="text-emerald-400 text-[10px] mb-1">// Showcase Syntax</div>
+                      <pre className="whitespace-pre-wrap">{activeTab.snippet}</pre>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {/* B. Smartphone Interface for Soft Skills (Each Soft Skill as Distinct Interactive Widget) */}
+            <div className="lg:col-span-4 flex justify-center">
+              <div className="w-full max-w-[330px] rounded-[2.6rem] p-3 bg-slate-900 shadow-2xl border-4 border-slate-700 relative">
+                {/* Phone Notch */}
+                <div className="w-28 h-5 bg-slate-900 rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2">
+                  <span className="w-8 h-1 rounded-full bg-slate-700"></span>
+                  <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+                </div>
+
+                {/* Phone Screen */}
+                <div className="rounded-[2rem] bg-gradient-to-b from-sky-100 via-emerald-50 to-rose-100 p-4 pt-9 min-h-[470px] flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between font-mono text-[10px] font-bold text-slate-600 mb-3 px-1">
+                      <span>NHIÊN OS · SOFT SKILLS</span>
+                      <span className="text-emerald-700">100% 🔋</span>
+                    </div>
+
+                    <div className="space-y-3">
+                      {SOFT_SKILL_WIDGETS.map((w) => {
+                        const isOn = activeWidgets[w.id];
+                        return (
+                          <motion.div
+                            key={w.id}
+                            whileTap={{ scale: 0.97 }}
+                            onClick={() => toggleWidget(w.id)}
+                            className={`cursor-pointer rounded-2xl border p-3.5 shadow-sm transition-all ${w.cardBg}`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <div className={`w-8 h-8 rounded-xl bg-gradient-to-br ${w.color} flex items-center justify-center text-white text-xs font-bold shadow`}>
+                                ✦
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <div className="font-display text-xs font-extrabold text-slate-900 truncate">{w.title}</div>
+                                <div className="text-[11px] text-slate-600 truncate">{w.vi}</div>
+                              </div>
+                              <div className={`w-10 h-5 rounded-full p-0.5 transition-colors ${isOn ? "bg-emerald-500" : "bg-slate-300"}`}>
+                                <div className={`w-4 h-4 rounded-full bg-white shadow transition-transform ${isOn ? "translate-x-5" : "translate-x-0"}`} />
+                              </div>
+                            </div>
+                            <div className="mt-2 pt-1.5 border-t border-slate-200/70 flex items-center justify-between font-mono text-[10px]">
+                              <span className="font-bold text-blue-700">{w.status}</span>
+                              <span className="text-slate-600">{isOn ? w.toggleText : "Paused"}</span>
+                            </div>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="mt-4 text-center font-mono text-[10px] text-slate-600">
+                    Tap any widget to toggle status
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // =========================================================================
+    // SECTION 6: INTERACTIVE FLIPPING LANGUAGE PASSPORT ("My Language Passport")
+    // =========================================================================
+    const INITIAL_PASSPORT_PAGES = [
+      {
+        id: "vi",
+        language: "Tiếng Việt",
+        level: "Native / Bản ngữ",
+        greeting: "Xin chào!",
+        stamp: "HÀ NỘI · VN · NATIVE",
+        color: "border-rose-500 text-rose-700 bg-rose-50",
+        notes: "Ngôn ngữ mẹ đẻ — giao tiếp thuyết trình, viết báo cáo chuyên sâu và phân tích sắc thái phản hồi khách hàng Việt Nam."
+      },
+      {
+        id: "en",
+        language: "English (Tiếng Anh)",
+        level: "Reading & Basic Communication",
+        greeting: "Hello! Nice to meet you.",
+        stamp: "FTU · DATA READING",
+        color: "border-blue-600 text-blue-700 bg-sky-50",
+        notes: "Có khả năng đọc hiểu tài liệu chuyên ngành Data Analytics, SQL/Excel documentation và giao tiếp cơ bản trong môi trường làm việc."
+      },
+      {
+        id: "de",
+        language: "Deutsch (Tiếng Đức)",
+        level: "Beginner / Trình độ sơ cấp",
+        greeting: "Hallo! Guten Tag.",
+        stamp: "DEUTSCH · A1 START",
+        color: "border-emerald-600 text-emerald-700 bg-emerald-50",
+        notes: "Đang rèn luyện nền tảng tiếng Đức sơ cấp, mở rộng tư duy đa ngôn ngữ và kỷ luật tự học mỗi ngày."
+      }
+    ];
+
+    const PassportSection = () => {
+      const [customLanguages, setCustomLanguages] = useState(() => {
+        try {
+          const saved = localStorage.getItem("nhien_passport_langs");
+          return saved ? JSON.parse(saved) : [];
+        } catch {
+          return [];
+        }
+      });
+      const [spreadIndex, setSpreadIndex] = useState(0); // 0 = Cover, 1..N = Spreads
+      const [newLang, setNewLang] = useState("");
+      const [newGreeting, setNewGreeting] = useState("");
+      const [newLevel, setNewLevel] = useState("Target Language");
+
+      const allEntries = [...INITIAL_PASSPORT_PAGES, ...customLanguages];
+      const totalSpreads = allEntries.length + 1; // +1 for Add-New Blank Visa Page
+
+      const addTargetLanguage = (e) => {
+        e.preventDefault();
+        if (!newLang.trim()) return;
+        const entry = {
+          id: `custom-${Date.now()}`,
+          language: newLang.trim(),
+          level: newLevel.trim() || "Target Goal",
+          greeting: newGreeting.trim() || "Hello World!",
+          stamp: `${newLang.trim().slice(0, 6).toUpperCase()} · GOAL`,
+          color: "border-sky-600 text-blue-700 bg-sky-50",
+          notes: "Ngôn ngữ mục tiêu mới được thêm vào hộ chiếu học tập của Nhiên!"
+        };
+        const updated = [...customLanguages, entry];
+        setCustomLanguages(updated);
+        try {
+          localStorage.setItem("nhien_passport_langs", JSON.stringify(updated));
+        } catch {}
+        setNewLang("");
+        setNewGreeting("");
+        setSpreadIndex(allEntries.length); // flip to newly stamped page
+      };
+
+      return (
+        <section id="passport" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-blue-700 bg-sky-100/90 px-3 py-1 rounded-full">
+                06 // MY LANGUAGE PASSPORT
+              </span>
+              <h2 className="font-display text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">
+                Interactive Flipping <span className="text-emerald-600">Language Passport</span>
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2 no-print">
+              <button
+                onClick={() => setSpreadIndex((i) => Math.max(0, i - 1))}
+                disabled={spreadIndex === 0}
+                className="px-4 py-2 rounded-full font-display text-xs font-bold luminous-card disabled:opacity-40 hover:scale-105 transition-transform"
+              >
+                ← Flip Prev
+              </button>
+              <span className="font-mono text-xs font-bold text-slate-700 px-2">
+                Page {spreadIndex + 1} / {totalSpreads + 1}
+              </span>
+              <button
+                onClick={() => setSpreadIndex((i) => Math.min(totalSpreads, i + 1))}
+                disabled={spreadIndex === totalSpreads}
+                className="px-4 py-2 rounded-full font-display text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-emerald-500 disabled:opacity-40 hover:scale-105 transition-transform"
+              >
+                Flip Next →
+              </button>
+            </div>
+          </div>
+
+          <div className="perspective-1200 max-w-4xl mx-auto">
+            <AnimatePresence mode="wait">
+              {spreadIndex === 0 ? (
+                /* Passport Front Cover */
+                <motion.div
+                  key="cover"
+                  initial={{ rotateY: -28, opacity: 0 }}
+                  animate={{ rotateY: 0, opacity: 1 }}
+                  exit={{ rotateY: 28, opacity: 0 }}
+                  transition={{ duration: 0.35 }}
+                  onClick={() => setSpreadIndex(1)}
+                  className="cursor-pointer max-w-md mx-auto rounded-r-3xl rounded-l-lg p-8 bg-gradient-to-br from-blue-800 via-blue-900 to-indigo-950 text-amber-200 border-4 border-amber-300/60 shadow-2xl relative overflow-hidden"
+                >
+                  <div className="border border-amber-300/40 rounded-2xl p-6 text-center space-y-4">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-amber-300/90">
+                      PASSPORT · HỘ CHIẾU NGÔN NGỮ
+                    </div>
+                    <div className="w-20 h-20 mx-auto rounded-full border-2 border-amber-300/70 flex items-center justify-center">
+                      <svg className="w-11 h-11 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <circle cx="12" cy="12" r="9" />
+                        <ellipse cx="12" cy="12" rx="4" ry="9" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                      </svg>
+                    </div>
+                    <h3 className="font-serif text-2xl font-bold text-amber-100">NGUYỄN THỊ NHIÊN</h3>
+                    <p className="font-mono text-xs text-sky-200">HÀ NỘI · FTU DIGITAL MARKETING</p>
+                    <div className="pt-2">
+                      <span className="inline-block px-4 py-1.5 rounded-full bg-amber-300/20 border border-amber-300/50 font-mono text-[11px] font-bold text-amber-200">
+                        Click to Open Passport →
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              ) : spreadIndex <= allEntries.length ? (
+                /* Open Two-Page Passport Spread */
+                (() => {
+                  const entry = allEntries[spreadIndex - 1];
+                  return (
+                    <motion.div
+                      key={entry.id}
+                      initial={{ rotateY: 24, opacity: 0 }}
+                      animate={{ rotateY: 0, opacity: 1 }}
+                      exit={{ rotateY: -24, opacity: 0 }}
+                      transition={{ duration: 0.35 }}
+                      className="grid md:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl border-4 border-blue-900/70 bg-gradient-to-r from-amber-50 via-sky-50 to-emerald-50"
+                    >
+                      {/* Left Page: Language Identity */}
+                      <div className="p-7 md:p-8 border-b md:border-b-0 md:border-r-2 border-dashed border-sky-300 flex flex-col justify-between">
+                        <div>
+                          <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
+                            PASSPORT PAGE 0{spreadIndex} // IDENTITY
+                          </div>
+                          <h3 className="font-serif text-3xl font-bold text-slate-900 mt-3">{entry.language}</h3>
+                          <p className="font-mono text-xs font-bold text-blue-700 mt-1">{entry.level}</p>
+                          <div className="mt-5 p-4 rounded-2xl bg-sky-100/80 border border-sky-300">
+                            <div className="font-mono text-[10px] text-slate-600 uppercase">Greeting</div>
+                            <div className="font-display text-xl font-extrabold text-emerald-700 mt-1">
+                              "{entry.greeting}"
+                            </div>
+                          </div>
+                        </div>
+                        <div className="mt-6 font-mono text-[11px] text-slate-500">
+                          Holder: Nguyễn Thị Nhiên · Hà Nội
+                        </div>
+                      </div>
+
+                      {/* Right Page: Official Visa Stamp & Notes */}
+                      <div className="p-7 md:p-8 flex flex-col justify-between bg-gradient-to-br from-emerald-50/70 to-rose-50/70">
+                        <div>
+                          <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
+                            VISA &amp; IMMIGRATION STAMP
+                          </div>
+                          <motion.div
+                            initial={{ scale: 1.5, rotate: -18, opacity: 0 }}
+                            animate={{ scale: 1, rotate: -6, opacity: 1 }}
+                            transition={{ type: "spring", stiffness: 280, damping: 18 }}
+                            className={`mt-5 inline-block px-5 py-3 rounded-xl border-4 border-double font-mono text-sm font-extrabold tracking-widest uppercase shadow-sm ${entry.color}`}
+                          >
+                            ✈ {entry.stamp}
+                          </motion.div>
+                          <p className="text-sm text-slate-800 leading-relaxed mt-6">{entry.notes}</p>
+                        </div>
+                        <div className="mt-6 flex justify-between items-center font-mono text-[11px] text-blue-700">
+                          <span>Verified Entry</span>
+                          <button
+                            onClick={() => setSpreadIndex((i) => Math.min(totalSpreads, i + 1))}
+                            className="font-bold underline hover:text-emerald-700 no-print"
+                          >
+                            Next Page →
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })()
+              ) : (
+                /* Blank Future Visa Page — Add & Stamp New Target Language */
+                <motion.div
+                  key="blank-visa"
+                  initial={{ rotateY: 24, opacity: 0 }}
+                  animate={{ rotateY: 0, opacity: 1 }}
+                  exit={{ rotateY: -24, opacity: 0 }}
+                  transition={{ duration: 0.35 }}
+                  className="grid md:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl border-4 border-blue-900/70 bg-gradient-to-r from-sky-50 via-emerald-50 to-rose-50"
+                >
+                  <div className="p-7 md:p-8 border-b md:border-b-0 md:border-r-2 border-dashed border-sky-300 flex flex-col justify-center">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-700 font-bold">
+                      BLANK VISA PAGE // FUTURE DESTINATIONS
+                    </span>
+                    <h3 className="font-serif text-2xl font-bold text-slate-900 mt-2">
+                      Stamp a New Target Language
+                    </h3>
+                    <p className="text-sm text-slate-700 mt-2">
+                      Thêm ngôn ngữ mới (ví dụ: Korean, Japanese, Mandarin, French...) để đóng dấu trang hộ chiếu tương lai và lưu tự động.
+                    </p>
+                  </div>
+
+                  <form onSubmit={addTargetLanguage} className="p-7 md:p-8 space-y-3 no-print">
+                    <div>
+                      <label className="block font-mono text-[11px] font-bold text-slate-700 mb-1">Language Name</label>
+                      <input
+                        type="text"
+                        required
+                        value={newLang}
+                        onChange={(e) => setNewLang(e.target.value)}
+                        placeholder="e.g., Japanese (日本語)"
+                        className="w-full px-3.5 py-2 rounded-xl border border-sky-300 bg-sky-50/80 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="block font-mono text-[11px] font-bold text-slate-700 mb-1">Greeting</label>
+                        <input
+                          type="text"
+                          value={newGreeting}
+                          onChange={(e) => setNewGreeting(e.target.value)}
+                          placeholder="Konnichiwa!"
+                          className="w-full px-3 py-2 rounded-xl border border-sky-300 bg-sky-50/80 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-mono text-[11px] font-bold text-slate-700 mb-1">Target Level</label>
+                        <input
+                          type="text"
+                          value={newLevel}
+                          onChange={(e) => setNewLevel(e.target.value)}
+                          placeholder="JLPT N5 Goal"
+                          className="w-full px-3 py-2 rounded-xl border border-sky-300 bg-sky-50/80 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+                    </div>
+                    <button
+                      type="submit"
+                      className="w-full py-2.5 rounded-xl font-display text-sm font-bold text-white bg-gradient-to-r from-emerald-500 to-blue-600 shadow hover:scale-[1.01] transition-transform"
+                    >
+                      Stamp New Language ✈
+                    </button>
+                  </form>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </section>
+      );
+    };
+
+    // =========================================================================
+    // SECTION 7: PSYCHOLOGY BOOKSHELF (6 Red & Black Books, ~10 Facts Per Book)
+    // =========================================================================
+    const PSYCHOLOGY_BOOKS = [
+      {
+        id: "b1",
+        title: "Human Mind & Cognitive Biases",
+        category: "Human Psychology",
+        spineAccent: "from-red-600 to-rose-700",
+        facts: [
+          "1. Confirmation Bias: Con người có xu hướng tìm kiếm và ghi nhớ thông tin củng cố niềm tin sẵn có, bỏ qua dữ liệu trái chiều.",
+          "2. Availability Heuristic: Ta đánh giá xác suất của một sự việc dựa trên mức độ dễ nhớ lại ví dụ gần đây, không phải thống kê thực tế.",
+          "3. Dunning-Kruger Effect: Người mới biết ít thường đánh giá quá cao năng lực mình, còn người có chuyên môn sâu lại thận trọng hơn.",
+          "4. Halo Effect: Một ấn tượng tích cực ban đầu (giao diện đẹp, giọng nói tự tin) khiến ta mặc định các đặc điểm khác cũng tốt.",
+          "5. Loss Aversion: Nỗi đau khi mất 100.000đ tác động tâm lý mạnh gấp ~2 lần niềm vui khi nhận được 100.000đ.",
+          "6. Sunk Cost Fallacy: Ta tiếp tục đầu tư thời gian hoặc tiền bạc vào lựa chọn kém hiệu quả chỉ vì tiếc công sức đã bỏ ra.",
+          "7. Framing Effect: Cách diễn đạt cùng một số liệu ('90% không béo' vs '10% chất béo') làm thay đổi hoàn toàn quyết định.",
+          "8. Spotlight Effect: Chúng ta thường phóng đại mức độ người khác chú ý đến lỗi nhỏ hoặc ngoại hình của mình.",
+          "9. Hick's Law: Càng có nhiều lựa chọn, thời gian ra quyết định càng tăng theo hàm logarit và dễ dẫn đến tê liệt lựa chọn.",
+          "10. Peak-End Rule: Ký ức về một trải nghiệm được quyết định chủ yếu bởi khoảnh khắc cao trào nhất và khoảnh khắc kết thúc."
+        ]
+      },
+      {
+        id: "b2",
+        title: "Emotion, Memory & Habit Loops",
+        category: "Human Psychology",
+        spineAccent: "from-neutral-900 to-red-700",
+        facts: [
+          "1. Habit Loop (Cue → Routine → Reward): Mọi thói quen đều vận hành qua tín hiệu kích hoạt, hành động lặp lại và phần thưởng não bộ.",
+          "2. Zeigarnik Effect: Não bộ ghi nhớ những nhiệm vụ còn dang dở tốt hơn nhiều so với những việc đã hoàn thành trọn vẹn.",
+          "3. Mere Exposure Effect: Chỉ cần tiếp xúc lặp đi lặp lại với một hình ảnh hay giai điệu cũng đủ làm tăng thiện cảm vô thức.",
+          "4. Dopamine Anticipation: Dopamine tiết ra mạnh nhất khi ta kỳ vọng phần thưởng sắp đến, không chỉ lúc nhận được phần thưởng.",
+          "5. Cognitive Load Theory: Bộ nhớ làm việc chỉ giữ được khoảng 4–7 cụm thông tin cùng lúc; quá tải sẽ khiến người dùng thoát trang.",
+          "6. Emotional Contagion: Cảm xúc tích cực hoặc khẩn trương của người nói dễ dàng lây lan sang người nghe trong vài giây.",
+          "7. State-Dependent Memory: Chúng ta nhớ lại thông tin tốt nhất khi ở trong trạng thái cảm xúc hoặc bối cảnh tương đồng lúc học.",
+          "8. Paradox of Effort (IKEA Effect): Con người trân trọng và đánh giá cao sản phẩm hoặc ý tưởng mà chính họ tự tay góp phần tạo nên.",
+          "9. Ego Depletion: Sức mạnh ý chí giảm dần sau một ngày phải đưa ra hàng loạt quyết định nhỏ liên tiếp (Decision Fatigue).",
+          "10. Priming Effect: Một từ ngữ hoặc màu sắc xuất hiện trước đó âm thầm định hướng cách não bộ diễn giải thông tin tiếp theo."
+        ]
+      },
+      {
+        id: "b3",
+        title: "Consumer Decision Making",
+        category: "Consumer Behavior",
+        spineAccent: "from-red-700 to-neutral-900",
+        facts: [
+          "1. System 1 vs System 2: Hơn 90% quyết định mua sắm hàng ngày diễn ra nhanh chóng theo cảm tính (System 1) trước khi lý trí hợp thức hóa.",
+          "2. Paradox of Choice: Trong thử nghiệm mứt tại siêu thị, quầy chỉ có 6 vị đạt tỷ lệ mua thực tế cao gấp 10 lần quầy có 24 vị.",
+          "3. Post-Purchase Dissonance: Sau khi mua món đồ giá trị cao, khách hàng cần lời khẳng định để xua tan cảm giác nghi ngờ ('Buyer's Remorse').",
+          "4. Jobs To Be Done: Khách hàng không mua 'chiếc khoan 6mm', họ thuê sản phẩm để hoàn thành nhiệm vụ 'có một lỗ treo tranh đẹp'.",
+          "5. Endowment Effect: Khi người mua được dùng thử hoặc cầm sản phẩm trên tay, giá trị cảm nhận tăng vọt khiến họ ngại trả lại.",
+          "6. Hyperbolic Discounting: Người tiêu dùng ưu tiên phần thưởng nhỏ nhận ngay hôm nay hơn là lợi ích lớn hơn nhưng phải chờ đợi.",
+          "7. Perceived Risk: Nỗi lo rủi ro tài chính, thời gian hoặc đánh giá xã hội là rào cản lớn nhất trước nút 'Thanh toán'.",
+          "8. Mental Accounting: Khách hàng chia tiền vào các 'ngăn tâm lý' khác nhau — dễ chi tiền thưởng hơn tiền lương tiết kiệm.",
+          "9. Goal-Gradient Effect: Khách hàng tăng tốc mua sắm khi thấy mình sắp chạm mốc phần thưởng (ví dụ: thẻ tích điểm đã sẵn 2/10 dấu).",
+          "10. Need Recognition Gap: Quảng cáo hiệu quả nhất khi chỉ ra khoảng cách rõ ràng giữa trạng thái hiện tại và trạng thái mong muốn."
+        ]
+      },
+      {
+        id: "b4",
+        title: "Social Proof, Anchoring & Pricing",
+        category: "Consumer Behavior",
+        spineAccent: "from-rose-600 to-slate-900",
+        facts: [
+          "1. Price Anchoring: Con số đầu tiên khách hàng nhìn thấy (giá gốc gạch ngang hoặc gói Premium) trở thành điểm neo đánh giá mọi mức giá sau.",
+          "2. Decoy Effect (Chim mồi): Thêm gói thứ 3 có giá gần bằng gói đắt nhất nhưng ít quyền lợi hơn giúp đẩy doanh số gói cao cấp.",
+          "3. Charm Pricing (.99 / .900đ): Não bộ đọc từ trái sang phải nên 199.000đ được cảm nhận rẻ hơn đáng kể so với 200.000đ.",
+          "4. Social Proof Specificity: Đánh giá '4.8/5 từ 1.240 người mua' tạo độ tin cậy cao hơn nhiều so với điểm tròn tuyệt đối 5.0/5.",
+          "5. Scarcity Principle: Số lượng giới hạn ('Chỉ còn 3 suất') kích hoạt nỗi sợ bỏ lỡ (FOMO) và rút ngắn thời gian cân nhắc.",
+          "6. Center-Stage Effect: Khi trưng bày 3 gói dịch vụ (Basic - Pro - Enterprise), mắt người có xu hướng chọn phương án ở giữa.",
+          "7. Zero-Price Effect: Từ 'MIỄN PHÍ' (Free Shipping) tạo sức hút tâm lý phi tuyến tính mạnh hơn nhiều so với giảm thẳng 20.000đ vào giá.",
+          "8. Bundle Pricing: Gộp nhiều sản phẩm vào combo giúp giảm 'nỗi đau trả tiền' (Pain of Paying) so với tính tiền từng món riêng lẻ.",
+          "9. Bandwagon Effect: Tỷ lệ chuyển đổi tăng mạnh khi người dùng thấy cộng đồng cùng độ tuổi/ngành nghề đang sử dụng.",
+          "10. Price-Quality Heuristic: Khi thiếu thông tin kỹ thuật, khách hàng thường mặc định sản phẩm giá cao hơn có chất lượng tốt hơn."
+        ]
+      },
+      {
+        id: "b5",
+        title: "Trust, Friction & Persuasion",
+        category: "Consumer Behavior",
+        spineAccent: "from-neutral-950 to-rose-700",
+        facts: [
+          "1. Fogg Behavior Model (B = MAP): Hành vi chỉ xảy ra khi Động lực (Motivation), Khả năng thực hiện (Ability) và Tín hiệu nhắc (Prompt) hội tụ.",
+          "2. Friction Reduction: Mỗi bước đăng ký hoặc trường nhập liệu dư thừa trên Google Forms làm rớt trung bình 10–15% người hoàn thành.",
+          "3. Reciprocity Principle: Khi nhận được tài liệu miễn phí hoặc mẫu thử giá trị trước, khách hàng có tâm lý muốn đáp lại bằng sự tin tưởng.",
+          "4. Authority Bias: Số liệu nghiên cứu độc lập hoặc chứng nhận chuyên môn giúp giảm ngay lập tức sự phòng vệ của người mua.",
+          "5. Foot-in-the-Door: Đề nghị người dùng thực hiện hành động cực nhỏ trước (nhấn thích/trả lời 1 câu) giúp tăng tỷ lệ đồng ý bước lớn sau.",
+          "6. Pratfall Effect: Thừa nhận một nhược điểm nhỏ trung thực (ví dụ: 'Giao hàng 2–3 ngày vì đóng gói kỹ') làm tăng độ tin cậy thương hiệu.",
+          "7. Consistency & Commitment: Khi khách hàng tự chọn nhu cầu của mình qua quiz tương tác, họ có xu hướng trung thành với gợi ý sau đó.",
+          "8. Transparency Trust: Công khai rõ ràng chi phí vận chuyển ngay từ đầu giúp giảm mạnh tỷ lệ bỏ giỏ hàng ở bước cuối.",
+          "9. Contrast Principle: Đặt giải pháp tiết kiệm bên cạnh chi phí của vấn đề không được giải quyết làm nổi bật giá trị sản phẩm.",
+          "10. Micro-Copy Reassurance: Một dòng chữ nhỏ 'Không spam · Hủy bất cứ lúc nào' cạnh nút gửi giúp xóa tan rào cản tâm lý."
+        ]
+      },
+      {
+        id: "b6",
+        title: "Attention, Curiosity & Storytelling",
+        category: "Human & Consumer Psych",
+        spineAccent: "from-red-600 to-black",
+        facts: [
+          "1. Curiosity Gap (Loewenstein): Sự tò mò bùng phát mạnh nhất khi ta nhận ra khoảng trống giữa điều mình đã biết và điều chưa biết.",
+          "2. Neural Coupling: Khi nghe một câu chuyện có bối cảnh và nhân vật cụ thể, hoạt động não bộ người nghe đồng bộ hóa với người kể.",
+          "3. Von Restorff Effect: Một yếu tố mang màu sắc hoặc kích thước nổi bật giữa danh sách đồng nhất sẽ được ghi nhớ lâu gấp nhiều lần.",
+          "4. Serial Position Effect: Người đọc nhớ tốt nhất thông tin ở đầu danh sách (Primacy) và cuối danh sách (Recency), hay quên phần giữa.",
+          "5. Visual Processing Speed: Não bộ xử lý biểu đồ và hình ảnh nhanh hơn văn bản thuần túy, đặc biệt khi cần phát hiện xu hướng bất thường.",
+          "6. Pattern Interrupt: Phá vỡ cấu trúc quen thuộc trong 3 giây đầu tiên buộc hệ thống chú ý chuyển từ tự động sang tập trung.",
+          "7. Concrete vs Abstract: Con số cụ thể ('tiết kiệm 14 phút mỗi sáng') thuyết phục hơn lời hứa trừu tượng ('tiết kiệm thời gian').",
+          "8. Power of 'Because': Nghiên cứu kinh điển cho thấy chỉ cần thêm lý do sau chữ 'bởi vì' làm tăng tỷ lệ đồng ý lên đáng kể.",
+          "9. F-Pattern Reading: Trên màn hình web/báo cáo, mắt người quét theo chữ F — ưu tiên tiêu đề trái trên và các đầu dòng ngắn.",
+          "10. Data Storytelling Arc: Số liệu tạo ra sự tin cậy, nhưng chính câu chuyện cảm xúc đằng sau số liệu mới thúc đẩy hành động."
+        ]
+      }
+    ];
+
+    const BookshelfSection = () => {
+      const [openBook, setOpenBook] = useState(null);
+      const [factPage, setFactPage] = useState(0); // 0..9 (10 facts)
+
+      const handleOpenBook = (book) => {
+        setOpenBook(book);
+        setFactPage(0);
+      };
+
+      return (
+        <section id="bookshelf" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-rose-700 bg-rose-100/90 px-3 py-1 rounded-full">
+                07 // PSYCHOLOGY BOOKSHELF
+              </span>
+              <h2 className="font-display text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">
+                Human &amp; Consumer <span className="text-red-600">Psychology Bookshelf</span>
+              </h2>
+            </div>
+            <p className="text-sm text-slate-700 max-w-md">
+              Click any Red &amp; Black hardcover volume to open it and flip through <strong>10 curated psychological facts</strong>.
+            </p>
+          </div>
+
+          {/* Bookshelf Display */}
+          <div className="rounded-3xl luminous-card p-6 md:p-8 border-2 border-rose-300/60">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+              {PSYCHOLOGY_BOOKS.map((book, idx) => (
+                <motion.button
+                  key={book.id}
+                  onClick={() => handleOpenBook(book)}
+                  whileHover={{ y: -10, rotate: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  className={`group text-left rounded-r-2xl rounded-l-md h-64 p-4 bg-gradient-to-br ${book.spineAccent} text-white shadow-xl border-l-[6px] border-red-400 flex flex-col justify-between relative overflow-hidden`}
+                >
+                  {/* Decorative Red & Black Cover Lines */}
+                  <div className="absolute top-0 right-3 w-1 h-full bg-red-500/40"></div>
+                  <div>
+                    <span className="inline-block font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded bg-black/50 text-red-300 border border-red-500/40">
+                      VOL 0{idx + 1} · {book.facts.length} FACTS
+                    </span>
+                    <h3 className="font-serif text-base font-bold leading-snug mt-3 text-white group-hover:text-red-200 transition-colors">
+                      {book.title}
+                    </h3>
+                  </div>
+
+                  <div className="pt-2 border-t border-red-500/30">
+                    <div className="font-mono text-[10px] text-red-200 uppercase">{book.category}</div>
+                    <div className="mt-1 font-display text-xs font-bold text-white flex items-center justify-between">
+                      <span>Open Book</span>
+                      <span>→</span>
+                    </div>
+                  </div>
+                </motion.button>
+              ))}
+            </div>
+
+            {/* Wooden-Tinted Shelf Ledge */}
+            <div className="mt-4 h-3 rounded-full bg-gradient-to-r from-slate-800 via-red-900 to-slate-800 shadow-md opacity-85"></div>
+          </div>
+
+          {/* Interactive Page-Flipping Book Reader Modal */}
+          <AnimatePresence>
+            {openBook && (
+              <div
+                className="fixed inset-0 z-[75] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm no-print"
+                onClick={() => setOpenBook(null)}
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, rotateX: 8 }}
+                  animate={{ opacity: 1, scale: 1, rotateX: 0 }}
+                  exit={{ opacity: 0, scale: 0.92 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl border-4 border-red-600 bg-neutral-900"
+                >
+                  {/* Reader Header */}
+                  <div className="px-6 py-4 bg-gradient-to-r from-neutral-950 via-red-950 to-neutral-950 border-b border-red-700/50 flex items-center justify-between gap-4">
+                    <div>
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-red-400">
+                        {openBook.category} · 10 PSYCHOLOGICAL FACTS
+                      </span>
+                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">{openBook.title}</h3>
+                    </div>
+                    <button
+                      onClick={() => setOpenBook(null)}
+                      className="w-9 h-9 rounded-full bg-red-600 text-white font-bold hover:bg-red-500 transition-colors shrink-0"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* Two-Page Spread Book Flipper */}
+                  <div className="grid md:grid-cols-12 bg-gradient-to-br from-rose-50 via-amber-50 to-red-50 min-h-[290px]">
+                    {/* Left Page: Chapter Index */}
+                    <div className="md:col-span-4 p-5 border-b md:border-b-0 md:border-r-2 border-dashed border-red-300 bg-neutral-900/5">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-red-700 mb-3">
+                        Fact Pages (1–{openBook.facts.length})
+                      </div>
+                      <div className="grid grid-cols-5 md:grid-cols-2 gap-1.5">
+                        {openBook.facts.map((_, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => setFactPage(idx)}
+                            className={`px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold transition-all ${
+                              factPage === idx
+                                ? "bg-red-600 text-white shadow"
+                                : "bg-white/70 text-slate-800 hover:bg-red-100"
+                            }`}
+                          >
+                            Fact {idx + 1}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Right Page: Animated Flipped Fact Content */}
+                    <div className="md:col-span-8 p-6 sm:p-8 flex flex-col justify-between perspective-1200">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={factPage}
+                          initial={{ rotateY: 22, opacity: 0 }}
+                          animate={{ rotateY: 0, opacity: 1 }}
+                          exit={{ rotateY: -22, opacity: 0 }}
+                          transition={{ duration: 0.25 }}
+                        >
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 text-red-400 font-mono text-xs font-bold">
+                            <span>PAGE {factPage + 1} OF {openBook.facts.length}</span>
+                          </div>
+                          <p className="font-serif text-xl sm:text-2xl font-semibold text-slate-900 leading-relaxed mt-5">
+                            {openBook.facts[factPage]}
+                          </p>
+                        </motion.div>
+                      </AnimatePresence>
+
+                      <div className="mt-8 pt-4 border-t border-red-200 flex items-center justify-between">
+                        <button
+                          onClick={() => setFactPage((p) => Math.max(0, p - 1))}
+                          disabled={factPage === 0}
+                          className="px-4 py-2 rounded-full font-display text-xs font-bold bg-neutral-900 text-white disabled:opacity-35 hover:bg-red-700 transition-colors"
+                        >
+                          ← Flip Back
+                        </button>
+                        <span className="font-mono text-xs font-bold text-red-700">
+                          {factPage + 1} / {openBook.facts.length}
+                        </span>
+                        <button
+                          onClick={() => setFactPage((p) => Math.min(openBook.facts.length - 1, p + 1))}
+                          disabled={factPage === openBook.facts.length - 1}
+                          className="px-4 py-2 rounded-full font-display text-xs font-bold bg-red-600 text-white disabled:opacity-35 hover:bg-red-700 transition-colors"
+                        >
+                          Flip Next →
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>
+        </section>
+      );
+    };
+
+    // =========================================================================
+    // SECTION 8: INTERACTIVE LANGUAGE FLASHCARDS (.no-print — Excluded from PDF)
+    // =========================================================================
+    const DEFAULT_FLASHCARDS = [
+      {
+        id: "fc1",
+        word: "Erkenntnis",
+        pronunciation: "/ɛɐ̯ˈkɛntnɪs/",
+        language: "German",
+        meaning: "Sự nhận thức, phát hiện giá trị (Insight)",
+        example: "Daten führen zu neuen Erkenntnissen. (Dữ liệu dẫn tới những phát hiện mới.)"
+      },
+      {
+        id: "fc2",
+        word: "Cohort Retention",
+        pronunciation: "/ˈkoʊ.hɔːrt rɪˈten.ʃən/",
+        language: "English",
+        meaning: "Tỷ lệ giữ chân khách hàng theo nhóm thời gian",
+        example: "We tracked cohort retention in SQL using CTEs."
+      },
+      {
+        id: "fc3",
+        word: "Datensatz",
+        pronunciation: "/ˈdaːtn̩ˌzats/",
+        language: "German",
+        meaning: "Bộ dữ liệu / Bản ghi dữ liệu (Dataset / Record)",
+        example: "Dieser Datensatz ist sehr sauber. (Bộ dữ liệu này rất sạch.)"
+      },
+      {
+        id: "fc4",
+        word: "Actionable Insight",
+        pronunciation: "/ˈæk.ʃən.ə.bəl ˈɪn.saɪt/",
+        language: "English",
+        meaning: "Phát hiện từ dữ liệu có thể chuyển thành hành động ngay",
+        example: "Every chart should lead to an actionable insight."
+      }
+    ];
+
+    const FlashcardsSection = () => {
+      const [cards, setCards] = useState(() => {
+        try {
+          const saved = localStorage.getItem("nhien_flashcards");
+          return saved ? JSON.parse(saved) : DEFAULT_FLASHCARDS;
+        } catch {
+          return DEFAULT_FLASHCARDS;
+        }
+      });
+      const [currentIdx, setCurrentIdx] = useState(0);
+      const [flipped, setFlipped] = useState(false);
+
+      // Add New Flashcard form state
+      const [word, setWord] = useState("");
+      const [pronunciation, setPronunciation] = useState("");
+      const [language, setLanguage] = useState("English");
+      const [meaning, setMeaning] = useState("");
+      const [example, setExample] = useState("");
+
+      const activeCard = cards[currentIdx] || cards[0];
+
+      const handleAddCard = (e) => {
+        e.preventDefault();
+        if (!word.trim() || !meaning.trim()) return;
+        const newCard = {
+          id: `fc-${Date.now()}`,
+          word: word.trim(),
+          pronunciation: pronunciation.trim() || "—",
+          language: language.trim() || "English",
+          meaning: meaning.trim(),
+          example: example.trim() || "Practice in daily conversation!"
+        };
+        const updated = [...cards, newCard];
+        setCards(updated);
+        try {
+          localStorage.setItem("nhien_flashcards", JSON.stringify(updated));
+        } catch {}
+        setWord("");
+        setPronunciation("");
+        setMeaning("");
+        setExample("");
+        setCurrentIdx(updated.length - 1);
+        setFlipped(false);
+      };
+
+      const nextCard = () => {
+        setFlipped(false);
+        setCurrentIdx((i) => (i + 1) % cards.length);
+      };
+      const prevCard = () => {
+        setFlipped(false);
+        setCurrentIdx((i) => (i - 1 + cards.length) % cards.length);
+      };
+
+      return (
+        <section id="flashcards" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-20 no-print">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100/90 px-3 py-1 rounded-full">
+                08 // INTERACTIVE FLASHCARDS (WEB ONLY)
+              </span>
+              <h2 className="font-display text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">
+                3D Language <span className="text-blue-600">Flashcards Deck</span>
+              </h2>
+            </div>
+            <p className="text-xs font-mono text-slate-600 bg-sky-100/80 px-3 py-1.5 rounded-full">
+              ✦ Excluded automatically when exporting Portfolio PDF
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            {/* Left: 3D Flip Flashcard Viewer */}
+            <div className="lg:col-span-7 flex flex-col items-center">
+              <div className="w-full perspective-1200">
+                <motion.div
+                  onClick={() => setFlipped((f) => !f)}
+                  animate={{ rotateY: flipped ? 180 : 0 }}
+                  transition={{ duration: 0.48, type: "spring", stiffness: 200, damping: 20 }}
+                  className="relative w-full h-72 sm:h-80 cursor-pointer preserve-3d"
+                >
+                  {/* Front Side */}
+                  <div className="absolute inset-0 backface-hidden rounded-3xl luminous-card p-8 flex flex-col justify-between border-2 border-blue-400/60 shadow-xl">
+                    <div className="flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-full bg-blue-600 text-white font-mono text-xs font-bold">
+                        {activeCard.language}
+                      </span>
+                      <span className="font-mono text-xs text-slate-500">
+                        Card {currentIdx + 1} / {cards.length} · Click to flip ↻
+                      </span>
+                    </div>
+
+                    <div className="text-center">
+                      <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+                        {activeCard.word}
+                      </h3>
+                      <p className="font-mono text-sm text-emerald-700 mt-2">{activeCard.pronunciation}</p>
+                    </div>
+
+                    <div className="text-center font-mono text-xs text-blue-700">
+                      Tap card to reveal meaning &amp; example
+                    </div>
+                  </div>
+
+                  {/* Back Side */}
+                  <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-8 flex flex-col justify-between bg-gradient-to-br from-emerald-100 via-sky-100 to-rose-100 border-2 border-emerald-400 shadow-xl">
+                    <div className="flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-full bg-emerald-600 text-white font-mono text-xs font-bold">
+                        MEANING &amp; USAGE
+                      </span>
+                      <span className="font-mono text-xs text-slate-600">↻ Flip back</span>
+                    </div>
+
+                    <div className="text-center px-2">
+                      <div className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        {activeCard.meaning}
+                      </div>
+                      <p className="mt-4 text-sm sm:text-base text-slate-800 italic bg-sky-50/80 p-3 rounded-2xl border border-sky-200">
+                        "{activeCard.example}"
+                      </p>
+                    </div>
+
+                    <div className="text-center font-mono text-xs text-rose-700 font-semibold">
+                      {activeCard.word} · {activeCard.language}
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Deck Navigation */}
+              <div className="mt-5 flex items-center gap-3">
+                <button
+                  onClick={prevCard}
+                  className="px-5 py-2.5 rounded-full font-display text-xs font-bold luminous-card hover:scale-105 transition-transform"
+                >
+                  ← Previous
+                </button>
+                <button
+                  onClick={() => setFlipped((f) => !f)}
+                  className="px-6 py-2.5 rounded-full font-display text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-emerald-500 shadow hover:scale-105 transition-transform"
+                >
+                  Flip Card ↻
+                </button>
+                <button
+                  onClick={nextCard}
+                  className="px-5 py-2.5 rounded-full font-display text-xs font-bold luminous-card hover:scale-105 transition-transform"
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+
+            {/* Right: Add New Flashcard Form */}
+            <form onSubmit={handleAddCard} className="lg:col-span-5 rounded-3xl luminous-card p-6 space-y-3.5 border border-emerald-300/70">
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-lg font-extrabold text-slate-900">Add New Flashcard</h3>
+                <span className="font-mono text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                  Saved to Browser
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-mono text-[11px] font-bold text-slate-700 mb-1">Word / Phrase *</label>
+                  <input
+                    type="text"
+                    required
+                    value={word}
+                    onChange={(e) => setWord(e.target.value)}
+                    placeholder="e.g., Kennzahl"
+                    className="w-full px-3.5 py-2 rounded-xl border border-sky-300 bg-sky-50/80 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="block font-mono text-[11px] font-bold text-slate-700 mb-1">Language</label>
+                  <input
+                    type="text"
+                    value={language}
+                    onChange={(e) => setLanguage(e.target.value)}
+                    placeholder="German / English"
+                    className="w-full px-3.5 py-2 rounded-xl border border-sky-300 bg-sky-50/80 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-mono text-[11px] font-bold text-slate-700 mb-1">Pronunciation</label>
+                <input
+                  type="text"
+                  value={pronunciation}
+                  onChange={(e) => setPronunciation(e.target.value)}
+                  placeholder="/ˈkɛnˌtsaːl/"
+                  className="w-full px-3.5 py-2 rounded-xl border border-sky-300 bg-sky-50/80 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <div>
+                <label className="block font-mono text-[11px] font-bold text-slate-700 mb-1">Meaning *</label>
+                <input
+                  type="text"
+                  required
+                  value={meaning}
+                  onChange={(e) => setMeaning(e.target.value)}
+                  placeholder="Chỉ số đo lường hiệu suất (KPI)"
+                  className="w-full px-3.5 py-2 rounded-xl border border-sky-300 bg-sky-50/80 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <div>
+                <label className="block font-mono text-[11px] font-bold text-slate-700 mb-1">Example Sentence</label>
+                <input
+                  type="text"
+                  value={example}
+                  onChange={(e) => setExample(e.target.value)}
+                  placeholder="Diese Kennzahl zeigt unser Wachstum."
+                  className="w-full px-3.5 py-2 rounded-xl border border-sky-300 bg-sky-50/80 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-2.5 rounded-xl font-display text-sm font-bold text-white bg-gradient-to-r from-emerald-500 via-blue-600 to-rose-500 shadow hover:scale-[1.01] transition-transform"
+              >
+                + Add Card to Deck
+              </button>
+            </form>
+          </div>
+        </section>
+      );
+    };
+
+    // =========================================================================
+    // SECTION 9: CONNECT SECTION (Exact Text, Buttons & Form Layout)
+    // =========================================================================
+    const ConnectSection = () => {
+      const [copied, setCopied] = useState(false);
+      const [senderName, setSenderName] = useState("");
+      const [senderEmail, setSenderEmail] = useState("");
+      const [message, setMessage] = useState("");
+      const [sentToast, setSentToast] = useState(false);
+
+      const handleCopyEmail = () => {
+        navigator.clipboard?.writeText(PROFILE_DATA.email).catch(() => {});
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2200);
+      };
+
+      const handleSend = (e) => {
+        e.preventDefault();
+        setSentToast(true);
+        setSenderName("");
+        setSenderEmail("");
+        setMessage("");
+        setTimeout(() => setSentToast(false), 4000);
+      };
+
+      return (
+        <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-20 scroll-mt-20">
+          <div className="rounded-[2.2rem] luminous-card p-7 sm:p-10 md:p-12 border-2 border-sky-300/70 shadow-2xl">
+            <div className="grid lg:grid-cols-12 gap-10 items-center">
+              {/* Left Column — Exact Copy & Action Row */}
+              <div className="lg:col-span-6 space-y-5">
+                <div className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
+                  FINAL BOARDING CALL // HÀ NỘI
+                </div>
+                <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+                  Ready for Takeoff?
+                </h2>
+                <p className="text-base sm:text-lg text-slate-800 leading-relaxed">
+                  Đang tìm kiếm cơ hội <strong className="font-bold text-slate-950">Thực tập sinh Phân tích Dữ liệu (Data Analyst Intern)</strong> để áp dụng{" "}
+                  <strong className="font-bold text-emerald-700">Excel</strong>,{" "}
+                  <strong className="font-bold text-blue-700">SQL</strong>,{" "}
+                  <strong className="font-bold text-rose-700">Google Forms/Sheets</strong> và tinh thần cầu tiến vào công việc thực tế.
+                </p>
+
+                {/* Action Row: Monospace Email Pill + Clickable Green Copy Email Button */}
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <span className="px-4 py-2.5 rounded-full bg-sky-100/95 border border-blue-300 font-mono text-xs sm:text-sm font-semibold text-blue-800 shadow-sm">
+                    {PROFILE_DATA.email}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="px-5 py-2.5 rounded-full font-display text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 active:scale-95 shadow-md transition-all no-print"
+                  >
+                    {copied ? "✓ Copied!" : "Copy Email"}
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column — Message Card */}
+              <div className="lg:col-span-6">
+                <form
+                  onSubmit={handleSend}
+                  className="rounded-3xl bg-sky-50/85 border border-sky-200 p-6 sm:p-7 shadow-lg space-y-4"
+                >
+                  <div>
+                    <label className="block font-display text-xs font-bold text-slate-800 mb-1.5">Your Name</label>
+                    <input
+                      type="text"
+                      required
+                      value={senderName}
+                      onChange={(e) => setSenderName(e.target.value)}
+                      placeholder="Nguyen Van A"
+                      className="w-full px-4 py-2.5 rounded-xl border border-sky-300 bg-white/85 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-display text-xs font-bold text-slate-800 mb-1.5">Email</label>
+                    <input
+                      type="email"
+                      required
+                      value={senderEmail}
+                      onChange={(e) => setSenderEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full px-4 py-2.5 rounded-xl border border-sky-300 bg-white/85 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-display text-xs font-bold text-slate-800 mb-1.5">Message</label>
+                    <textarea
+                      rows="3"
+                      required
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Hi Nhiên, let's connect about a Data Analyst Intern opportunity..."
+                      className="w-full px-4 py-2.5 rounded-xl border border-sky-300 bg-white/85 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 rounded-xl font-display text-sm sm:text-base font-extrabold text-white bg-gradient-to-r from-rose-600 via-red-600 to-crimson shadow-lg hover:brightness-110 active:scale-[0.99] transition-all no-print"
+                  >
+                    Send Boarding Message ✈
+                  </button>
+
+                  <AnimatePresence>
+                    {sentToast && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        className="p-3 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-800 font-mono text-xs font-semibold text-center"
+                      >
+                        ✈ Boarding message ready! Nhiên will reply via {PROFILE_DATA.email}.
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // =========================================================================
+    // FLOATING WEB-AUDIO MUSIC PLAYER & TAKEOFF AIRPLANE SCROLL-TO-TOP
+    // =========================================================================
+    const TRACKS = [
+      { title: "Luminous Orbit Lo-Fi", notes: [261.63, 329.63, 392.0, 493.88, 523.25], tempo: 620 },
+      { title: "Mint Aurora Chimes", notes: [293.66, 369.99, 440.0, 554.37, 587.33], tempo: 540 },
+      { title: "Nebula Study Pulse", notes: [220.0, 261.63, 329.63, 392.0, 440.0], tempo: 700 },
+    ];
+
+    const FloatingMusicPlayer = () => {
+      const [playing, setPlaying] = useState(false);
+      const [trackIdx, setTrackIdx] = useState(0);
+      const [volume, setVolume] = useState(0.28);
+      const audioCtxRef = useRef(null);
+      const gainRef = useRef(null);
+      const intervalRef = useRef(null);
+      const stepRef = useRef(0);
+
+      const stopAudio = () => {
+        if (intervalRef.current) clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      };
+
+      const startAudio = (idx, vol) => {
+        stopAudio();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtxRef.current) {
+          audioCtxRef.current = new AudioContextClass();
+          gainRef.current = audioCtxRef.current.createGain();
+          gainRef.current.connect(audioCtxRef.current.destination);
+        }
+        if (audioCtxRef.current.state === "suspended") {
+          audioCtxRef.current.resume();
+        }
+        gainRef.current.gain.value = vol * 0.16;
+
+        const playNote = () => {
+          const ctx = audioCtxRef.current;
+          const track = TRACKS[idx];
+          const freq = track.notes[stepRef.current % track.notes.length];
+          stepRef.current += 1;
+
+          const osc = ctx.createOscillator();
+          const noteGain = ctx.createGain();
+          osc.type = idx === 1 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+          noteGain.gain.setValueAtTime(0.001, ctx.currentTime);
+          noteGain.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 0.08);
+          noteGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.85);
+
+          osc.connect(noteGain);
+          noteGain.connect(gainRef.current);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.9);
+        };
+
+        playNote();
+        intervalRef.current = setInterval(playNote, TRACKS[idx].tempo);
+      };
+
+      useEffect(() => {
+        if (playing) startAudio(trackIdx, volume);
+        else stopAudio();
+        return () => stopAudio();
+      }, [playing, trackIdx]);
+
+      useEffect(() => {
+        if (gainRef.current) gainRef.current.gain.value = volume * 0.16;
+      }, [volume]);
+
+      return (
+        <div className="fixed bottom-4 right-4 z-50 no-print">
+          <div className="rounded-2xl luminous-card px-3.5 py-2.5 shadow-xl border border-blue-300/80 flex items-center gap-3 max-w-[300px]">
+            <button
+              onClick={() => setPlaying((p) => !p)}
+              aria-label={playing ? "Pause ambient music" : "Play ambient music"}
+              className="w-9 h-9 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold flex items-center justify-center shadow hover:scale-105 transition-transform shrink-0"
+            >
+              {playing ? "❚❚" : "▶"}
+            </button>
+
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-xs font-extrabold text-slate-900 truncate">
+                  {TRACKS[trackIdx].title}
+                </span>
+                <button
+                  onClick={() => setTrackIdx((i) => (i + 1) % TRACKS.length)}
+                  title="Switch track"
+                  className="font-mono text-[10px] font-bold text-blue-700 hover:text-rose-600 shrink-0"
+                >
+                  Next ⏭
+                </button>
+              </div>
+              <div className="flex items-center gap-2 mt-1">
+                <span className="font-mono text-[10px] text-slate-600">{playing ? "♫ Playing" : "Paused"}</span>
+                <input
+                  type="range"
+                  min="0.05"
+                  max="1"
+                  step="0.05"
+                  value={volume}
+                  onChange={(e) => setVolume(parseFloat(e.target.value))}
+                  aria-label="Volume"
+                  className="w-20 accent-blue-600 h-1"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const TakeoffAirplaneFooter = () => {
+      const [flying, setFlying] = useState(false);
+
+      const handleTakeoff = () => {
+        setFlying(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => setFlying(false), 1100);
+      };
+
+      return (
+        <>
+          {/* Flying Airplane Overlay during Takeoff */}
+          <AnimatePresence>
+            {flying && (
+              <motion.div
+                initial={{ bottom: "30px", left: "50%", x: "-50%", scale: 1, opacity: 1 }}
+                animate={{ bottom: "96vh", left: "50%", x: "-50%", scale: 1.35, opacity: 0.2 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.95, ease: "easeInOut" }}
+                className="fixed z-[80] pointer-events-none no-print"
+              >
+                <div className="p-3 rounded-full bg-gradient-to-t from-sky-400 to-emerald-400 shadow-2xl">
+                  <svg className="w-9 h-9 text-white -rotate-45" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+                  </svg>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <footer className="max-w-7xl mx-auto px-4 sm:px-6 pb-16 pt-4 text-center space-y-5">
+            <div className="no-print">
+              <motion.button
+                onClick={handleTakeoff}
+                whileHover={{ y: -4, scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-display text-sm font-bold text-white bg-gradient-to-r from-blue-600 via-emerald-500 to-rose-500 shadow-lg hover:shadow-xl transition-all"
+              >
+                <span className="text-lg">✈</span>
+                <span>Takeoff to Top</span>
+              </motion.button>
+            </div>
+
+            <div className="font-mono text-xs text-slate-700">
+              <span className="font-bold text-slate-900">NHIÊN.DATA</span> · Nguyễn Thị Nhiên · FTU Digital Marketing · Hà Nội
+            </div>
+          </footer>
+        </>
+      );
+    };
+
+    // =========================================================================
+    // MAIN APPLICATION
+    // =========================================================================
+    const App = () => {
+      const [cvModalOpen, setCvModalOpen] = useState(false);
+
+      return (
+        <div className="relative min-h-screen">
+          <AstronomyBackdrop />
+
+          <Navbar onOpenCvModal={() => setCvModalOpen(true)} />
+
+          <main className="relative z-10">
+            {/* 1. Hero Section */}
+            <HeroSection />
+
+            {/* 2. About Me — Interactive Exploration Map */}
+            <AboutMapSection />
+
+            {/* 3. By The Numbers — Check-In & Stamp Map */}
+            <CheckInNumbersSection />
+
+            {/* 4. Featured Projects (Unique Custom Illustrations) */}
+            <ProjectsSection />
+
+            {/* 5. Data Collection & Reporting (4-Tab Desktop) + Soft Skills Phone */}
+            <DataAndSkillsSection />
+
+            {/* 6. Interactive Flipping Language Passport */}
+            <PassportSection />
+
+            {/* 7. Psychology Bookshelf (~10 Facts Per Book) */}
+            <BookshelfSection />
+
+            {/* 8. Interactive Language Flashcards (.no-print) */}
+            <FlashcardsSection />
+
+            {/* 9. Connect Section */}
+            <ConnectSection />
+          </main>
+
+          <TakeoffAirplaneFooter />
+          <FloatingMusicPlayer />
+          <CvModal open={cvModalOpen} onClose={() => setCvModalOpen(false)} />
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
